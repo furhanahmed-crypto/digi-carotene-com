@@ -474,8 +474,15 @@ export function DigitalMarketingAgencyLanding() {
               <span className="font-medium text-ink dark:text-foreground">
                 Office:{" "}
               </span>
-              Dwaraka Pride, Plot No. 4/1, Huda Techno Enclave, HITEC City,
-              Madhapur, Hyderabad, Telangana 500081
+              <a
+                href={siteContact.mapsHref}
+                target="_blank"
+                rel="noreferrer"
+                className="underline-offset-2 hover:underline"
+              >
+                Dwaraka Pride, Plot No. 4/1, Huda Techno Enclave, HITEC City,
+                Madhapur, Hyderabad, Telangana 500081
+              </a>
             </p>
             <p className="mt-3">
               <span className="font-medium text-ink dark:text-foreground">
