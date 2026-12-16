@@ -77,10 +77,9 @@ function ReviewCard({ review }: { review: StaticGoogleReview }) {
           <p className="truncate font-medium tracking-tight text-foreground">
             {review.name}
           </p>
-          <p className="text-xs text-muted-foreground">{review.relativeTime}</p>
+          <p className="text-xs text-muted-foreground">Google review</p>
         </div>
         <GoogleGMark />
-        <span className="sr-only">Google review</span>
       </div>
 
       <div className="mt-4">

@@ -11,7 +11,6 @@ import {
   type NavGroup,
   type NavItem,
 } from "@/constants/home/navigation"
-import { ModeToggle } from "@/components/shared/mode-toggle"
 import { Button } from "@/components/ui/button"
 
 function MobileGroup({
@@ -173,7 +172,11 @@ function MobileEntry({
         )}
       >
         {item.groups.map((group) => (
-          <MobileGroup key={group.title} group={group} onNavigate={onNavigate} />
+          <MobileGroup
+            key={group.title}
+            group={group}
+            onNavigate={onNavigate}
+          />
         ))}
       </div>
     </div>
@@ -203,7 +206,6 @@ export function MobileNav({
         ))}
 
         <div className="mt-3 flex items-center justify-between gap-3">
-          <ModeToggle />
           <Button
             nativeButton={false}
             render={<Link href={growthAuditHref} />}

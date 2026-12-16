@@ -1,6 +1,7 @@
 export type StaticGoogleReview = {
   id: string
   name: string
+  /** Kept for reference; not rendered (manager: dates read as stale). */
   relativeTime: string
   rating: 5
   body: string

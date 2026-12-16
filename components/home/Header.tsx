@@ -9,7 +9,6 @@ import { OpenEnquiryButton } from "@/components/enquiry/open-enquiry-button"
 import { DesktopNav } from "@/components/home/desktop-nav"
 import { MobileNav } from "@/components/home/mobile-nav"
 import { TrackedContactLink } from "@/components/landing/tracked-contact-link"
-import { ModeToggle } from "@/components/shared/mode-toggle"
 import { SiteLogo } from "@/components/shared/site-logo"
 import { Button } from "@/components/ui/button"
 import { growthAuditHref } from "@/constants/home/navigation"
@@ -20,7 +19,8 @@ import { cn } from "@/lib/utils"
 
 function landingServiceName(pathname: string) {
   if (pathname.includes("website-development")) return "Website Development"
-  if (pathname.includes("digital-marketing-agency-in")) return "Digital Marketing"
+  if (pathname.includes("digital-marketing-agency-in"))
+    return "Digital Marketing"
   return undefined
 }
 
@@ -74,7 +74,6 @@ export function Header() {
 
           {isLanding ? (
             <div className="flex items-center gap-2 py-3 pr-3">
-              <ModeToggle />
               <Button
                 nativeButton={false}
                 render={
@@ -98,7 +97,6 @@ export function Header() {
           ) : (
             <>
               <div className="hidden items-center gap-2 py-3 pr-3 lg:flex">
-                <ModeToggle />
                 <Button
                   variant="default"
                   nativeButton={false}
@@ -120,14 +118,14 @@ export function Header() {
                   size={24}
                   className={cn(
                     "transition-all duration-300",
-                    isMenuOpen ? "opacity-0 blur-lg" : "opacity-100 blur-0"
+                    isMenuOpen ? "opacity-0 blur-lg" : "blur-0 opacity-100"
                   )}
                 />
                 <XIcon
                   size={24}
                   className={cn(
                     "absolute transition-all duration-300",
-                    isMenuOpen ? "opacity-100 blur-0" : "opacity-0 blur-lg"
+                    isMenuOpen ? "blur-0 opacity-100" : "opacity-0 blur-lg"
                   )}
                 />
               </button>

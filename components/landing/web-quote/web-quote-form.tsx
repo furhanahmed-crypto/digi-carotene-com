@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { ArrowRight, Loader2, Phone, UserRound } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { FormSelect } from "@/components/ui/form-select"
 import {
   WEB_QUOTE_HYD_PATH,
   WEB_QUOTE_SERVICE_NAME,
@@ -193,7 +194,17 @@ export function WebQuoteForm({
 
       <fieldset aria-describedby={errors.need ? errorId("need") : undefined}>
         <legend className={labelClassName}>What do you need?</legend>
-        <div className="flex flex-wrap gap-2">
+        {/* Mobile: compact dropdown. sm+: chip picker. Same state. */}
+        <div className="sm:hidden">
+          <FormSelect
+            value={form.need}
+            onValueChange={(need) => patch("need", need)}
+            options={webQuoteNeeds}
+            placeholder="Choose one"
+            triggerClassName="h-12 rounded-xl border-2 text-[15px] font-medium"
+          />
+        </div>
+        <div className="hidden flex-wrap gap-2 sm:flex">
           {webQuoteNeeds.map((need) => (
             <label key={need} className="cursor-pointer">
               <input

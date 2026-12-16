@@ -23,7 +23,7 @@ Alternate tones so neighbours never match. Hero and closing CTA bands are yellow
 | `--yellow-tint*` | soft washes, pair with `text-foreground` |
 | cream `#f3efe6` | soft bands |
 
-Dark mode: charcoal surfaces, yellow for CTAs/marks, never `text-ink` on dark or tints.
+Light mode only — no toggle. Dark tokens remain in CSS but are unused.
 
 ## Signature accents (`app/globals.css`)
 

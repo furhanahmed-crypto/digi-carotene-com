@@ -17,7 +17,7 @@ Lasting decisions and lessons. Add one line when something bites.
 - Modals: `lenis.stop()` alone doesn't lock page scroll. Use `Modal` / `useModalScrollLock`; scroll only the body (`data-lenis-prevent`).
 - Horizontal strips: use `components/shared/horizontal-scroll.tsx`, never bare `data-lenis-prevent`.
 - On route change, `GsapLenisSync` resets scroll; keep `html { scroll-behavior: auto }`.
-- Theme defaults to light; dark only after toggle. Update `theme-color` on toggle.
+- Light-only site (Dec 2026): no theme toggle or `d` hotkey; `ThemeProvider` resets stored dark to light.
 - `border` + `clip-path` drops diagonal strokes — layer shells instead.
 - Yellow band + blue mark + white card clashes — use paper marks on yellow.
 - Hero mosaic needs 9 distinct images. Keep cycling hero accents short.
