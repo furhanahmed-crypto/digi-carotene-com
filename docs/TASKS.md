@@ -28,6 +28,7 @@ Concrete work derived from PRD + DESIGN + ARCHITECTURE.
 - [ ] Visual QA light/dark mobile/desktop
 - [x] Reference media pack under `public/assets/` (mosaic, showcase, reels, fictional client marks) — compressed
 - [ ] Fill real assets from `PLACEHOLDERS.md` when available (NAP, logos, case metrics, reels, Journal author LinkedIn)
+- [x] Google Ads `skillboxultra.live` check — repo + live clean; CSP/security headers in `public/.htaccess` (redeploy `out/`, then Ads appeal)
 
 ## Later
 

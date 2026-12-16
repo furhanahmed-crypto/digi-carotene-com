@@ -11,6 +11,29 @@ Public marketing site. No user accounts in current scope.
 - Secret leakage in git
 - Supply-chain dependency risk
 - Business trust damage from fabricated social proof (policy constraint)
+- Hosted-file malware / AdClick-Injector (historical Google Ads flag for `skillboxultra.live`)
+
+## Hosting headers (static export → Hostinger)
+
+`public/.htaccess` ships with the `out/` deploy and sets:
+
+- `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`
+- `Content-Security-Policy` allowlisting `'self'` + Featurable (`api.featurable.com`) + Google Maps embed + Apps Script form endpoints; `object-src 'none'`
+
+If a new third-party script/widget is added, update the CSP connect/script/frame sources in that file before deploy.
+
+## Dec 2026 — Google Ads / skillboxultra.live
+
+Google Ads reported `skillboxultra.live` on `/blog/` and `/?search…`. That domain is AdClick-Injector malware infra, not a Digi Carotene property.
+
+Verification (2026-12-16):
+
+- Repo: no `skillboxultra` / `.live` malware strings (source, content, public, git history)
+- Live HTML + Next chunks (AdsBot UA): clean on `/`, `/blog/`, `/?search=`, `/?s=`
+- Old WordPress paths (`/wp-content/`, `/xmlrpc.php`, etc.): 404
+- Sucuri SiteCheck homepage: no malware/blacklist; Google Safe Browsing status clear for `digicarotene.com`
+
+Nothing to delete in this codebase. Ads re-approval is an appeal after redeploying hardened `out/` (with updated `.htaccess`). Also confirm Hostinger File Manager has no leftover PHP/JS outside the static export, rotate hosting passwords, and request a Search Console security review if anything still appears.
 
 ## Agent must never
 

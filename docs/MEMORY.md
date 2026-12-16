@@ -19,6 +19,7 @@
 
 ## Lessons learned
 
+- **Google Ads malware false-positive / stale flag** — Dec 2026 Ads disapproval cited `skillboxultra.live` (AdClick-Injector) on `/blog/` and search-query URLs. Current static Next export + live HTML/JS were clean; harden via `public/.htaccess` CSP and appeal in Ads after redeploy. Always check Hostinger leftovers, not only the git repo.
 - Sticky left nav + sticky pillar titles stacked badly on mobile; normalize sticky below `lg`.
 - CSS `border` + `clip-path` drops diagonal borders — use layered shells if a slanted edge needs a stroke.
 - Lenis felt sluggish on touch until `touchMultiplier` / lerp were tuned per breakpoint.
