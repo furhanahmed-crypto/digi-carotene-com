@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import type { ScenarioService } from "@/types/growth-scenario"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 type ScenarioServicesProps = {
   services: ScenarioService[]
@@ -12,7 +13,7 @@ export function ScenarioServices({ services }: ScenarioServicesProps) {
   return (
     <section id="services-used" className="scroll-mt-28 pt-10">
       <h2 className="font-display text-[26px] leading-heading font-medium tracking-display md:text-[32px]">
-        Services used
+        <HighlightTitle text="Services used" />
       </h2>
       <ul className="mt-5 flex flex-wrap gap-2">
         {services.map((service) => (

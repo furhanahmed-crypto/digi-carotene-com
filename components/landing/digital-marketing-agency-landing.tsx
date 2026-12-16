@@ -36,6 +36,7 @@ import {
   bannerCtaSecondaryClassName,
 } from "@/constants/ui/banner-cta"
 import { cn } from "@/lib/utils"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 /** Decorative monthly report card — bars only, no numbers (PDF §1). */
 function ReportCardGraphic() {
@@ -117,7 +118,7 @@ export function DigitalMarketingAgencyLanding() {
               data-reveal="heading"
               className="mt-6 font-display text-4xl leading-display-sm font-medium tracking-display text-ink md:text-[44px] lg:text-[52px] dark:text-foreground"
             >
-              {dmHydHero.h1}
+              <HighlightTitle text={dmHydHero.h1} />
             </h1>
             <p
               data-reveal="text"
@@ -125,7 +126,10 @@ export function DigitalMarketingAgencyLanding() {
             >
               {dmHydHero.body}
             </p>
-            <div data-reveal="cta" className={cn(bannerCtaRowClassName, "mt-8")}>
+            <div
+              data-reveal="cta"
+              className={cn(bannerCtaRowClassName, "mt-8")}
+            >
               <Button
                 nativeButton={false}
                 render={
@@ -145,7 +149,10 @@ export function DigitalMarketingAgencyLanding() {
               <OpenEnquiryButton
                 label="Enquire now"
                 serviceName="Digital Marketing"
-                className={cn(bannerCtaPrimaryClassName, "hidden lg:inline-flex")}
+                className={cn(
+                  bannerCtaPrimaryClassName,
+                  "hidden lg:inline-flex"
+                )}
               />
             </div>
             <p
@@ -173,12 +180,14 @@ export function DigitalMarketingAgencyLanding() {
 
       <SectionLayout tone="cream" decor={pageCreamDecor}>
         <Reveal>
-          <SectionMark data-reveal="eyebrow">{dmHydMarkets.eyebrow}</SectionMark>
+          <SectionMark data-reveal="eyebrow">
+            {dmHydMarkets.eyebrow}
+          </SectionMark>
           <h2
             data-reveal="heading"
             className="mt-6 max-w-3xl font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
           >
-            {dmHydMarkets.title}
+            <HighlightTitle text={dmHydMarkets.title} />
           </h2>
           <p
             data-reveal="text"
@@ -186,15 +195,12 @@ export function DigitalMarketingAgencyLanding() {
           >
             {dmHydMarkets.body}
           </p>
-          <div
-            data-reveal-group
-            className="mt-12 grid gap-5 md:grid-cols-2"
-          >
+          <div data-reveal-group className="mt-12 grid gap-5 md:grid-cols-2">
             {dmHydMarkets.cards.map((card) => (
               <article
                 key={card.label}
                 data-reveal="card"
-                className="border border-line bg-background p-6"
+                className="card-pop rounded-2xl border border-line bg-background p-6"
               >
                 <span className="text-xs font-medium tracking-label text-muted-foreground uppercase">
                   {card.label}
@@ -213,12 +219,14 @@ export function DigitalMarketingAgencyLanding() {
 
       <SectionLayout tone="white" decor={pageWhiteDecor}>
         <Reveal>
-          <SectionMark data-reveal="eyebrow">{dmHydServices.eyebrow}</SectionMark>
+          <SectionMark data-reveal="eyebrow">
+            {dmHydServices.eyebrow}
+          </SectionMark>
           <h2
             data-reveal="heading"
             className="mt-6 max-w-3xl font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
           >
-            {dmHydServices.title}
+            <HighlightTitle text={dmHydServices.title} />
           </h2>
           <p
             data-reveal="text"
@@ -235,7 +243,7 @@ export function DigitalMarketingAgencyLanding() {
                 key={item.title}
                 href={item.href}
                 data-reveal="card"
-                className="group border border-line bg-background p-6 transition-colors hover:border-brand-yellow"
+                className="group card-pop rounded-2xl border border-line bg-background p-6"
               >
                 <h3 className="font-display text-[21px] leading-title font-medium group-hover:underline">
                   {item.title}
@@ -251,7 +259,7 @@ export function DigitalMarketingAgencyLanding() {
 
       <SectionLayout tone="cream" decor={pageCreamDecor}>
         <Reveal className="grid gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
-          <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <SectionMark data-reveal="eyebrow">
               {dmHydReporting.eyebrow}
             </SectionMark>
@@ -259,7 +267,7 @@ export function DigitalMarketingAgencyLanding() {
               data-reveal="heading"
               className="mt-6 font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
             >
-              {dmHydReporting.title}
+              <HighlightTitle text={dmHydReporting.title} />
             </h2>
             <p
               data-reveal="text"
@@ -278,7 +286,7 @@ export function DigitalMarketingAgencyLanding() {
                 <span className="text-xs font-medium tracking-label text-brand-yellow uppercase">
                   {item.label}
                 </span>
-                <p className="mt-2 font-display text-lg font-medium leading-title">
+                <p className="mt-2 font-display text-lg leading-title font-medium">
                   {item.title}
                 </p>
                 <p className="mt-2 text-base leading-body text-muted-foreground">
@@ -292,12 +300,14 @@ export function DigitalMarketingAgencyLanding() {
 
       <SectionLayout tone="white" decor={pageWhiteDecor}>
         <Reveal>
-          <SectionMark data-reveal="eyebrow">{dmHydProcess.eyebrow}</SectionMark>
+          <SectionMark data-reveal="eyebrow">
+            {dmHydProcess.eyebrow}
+          </SectionMark>
           <h2
             data-reveal="heading"
             className="mt-6 max-w-3xl font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
           >
-            {dmHydProcess.title}
+            <HighlightTitle text={dmHydProcess.title} />
           </h2>
           <p
             data-reveal="text"
@@ -318,12 +328,14 @@ export function DigitalMarketingAgencyLanding() {
 
       <SectionLayout tone="cream" decor={pageCreamDecor}>
         <Reveal>
-          <SectionMark data-reveal="eyebrow">{dmHydIndustries.eyebrow}</SectionMark>
+          <SectionMark data-reveal="eyebrow">
+            {dmHydIndustries.eyebrow}
+          </SectionMark>
           <h2
             data-reveal="heading"
             className="mt-6 max-w-3xl font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
           >
-            {dmHydIndustries.title}
+            <HighlightTitle text={dmHydIndustries.title} />
           </h2>
           <p
             data-reveal="text"
@@ -340,7 +352,7 @@ export function DigitalMarketingAgencyLanding() {
                 key={item.title}
                 href={item.href}
                 data-reveal="card"
-                className="group border border-line bg-background p-6 transition-colors hover:border-brand-yellow"
+                className="group card-pop rounded-2xl border border-line bg-background p-6"
               >
                 <h3 className="font-display text-[21px] leading-title font-medium group-hover:underline">
                   {item.title}
@@ -361,17 +373,14 @@ export function DigitalMarketingAgencyLanding() {
             data-reveal="heading"
             className="mt-6 max-w-3xl font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
           >
-            {dmHydWhy.title}
+            <HighlightTitle text={dmHydWhy.title} />
           </h2>
-          <div
-            data-reveal-group
-            className="mt-12 grid gap-5 sm:grid-cols-2"
-          >
+          <div data-reveal-group className="mt-12 grid gap-5 sm:grid-cols-2">
             {dmHydWhy.items.map((item) => (
               <article
                 key={item.title}
                 data-reveal="card"
-                className="border border-line bg-background p-6"
+                className="card-pop rounded-2xl border border-line bg-background p-6"
               >
                 <h3 className="font-display text-[21px] leading-title font-medium">
                   {item.title}
@@ -404,7 +413,7 @@ export function DigitalMarketingAgencyLanding() {
               data-reveal="heading"
               className="mt-6 font-display text-[28px] leading-heading font-medium tracking-display text-ink md:text-4xl dark:text-foreground"
             >
-              {dmHydClosing.title}
+              <HighlightTitle text={dmHydClosing.title} />
             </h2>
             <p
               data-reveal="text"
@@ -434,7 +443,10 @@ export function DigitalMarketingAgencyLanding() {
               <OpenEnquiryButton
                 label="Enquire now"
                 serviceName="Digital Marketing"
-                className={cn(bannerCtaPrimaryClassName, "hidden lg:inline-flex")}
+                className={cn(
+                  bannerCtaPrimaryClassName,
+                  "hidden lg:inline-flex"
+                )}
               />
               <Button
                 nativeButton={false}
@@ -457,7 +469,7 @@ export function DigitalMarketingAgencyLanding() {
           </div>
           <address
             data-reveal="card"
-            className="not-italic border border-ink/15 bg-paper/70 p-6 text-sm leading-body text-ink/80 dark:border-border dark:bg-card dark:text-muted-foreground"
+            className="border border-ink/15 bg-paper/70 p-6 text-sm leading-body text-ink/80 not-italic dark:border-border dark:bg-card dark:text-muted-foreground"
           >
             <p>
               <span className="font-medium text-ink dark:text-foreground">
@@ -480,8 +492,7 @@ export function DigitalMarketingAgencyLanding() {
                 rel="noreferrer"
                 className="underline-offset-2 hover:underline"
               >
-                Dwaraka Pride, Plot No. 4/1, Huda Techno Enclave, HITEC City,
-                Madhapur, Hyderabad, Telangana 500081
+                {siteContact.addressShort}
               </a>
             </p>
             <p className="mt-3">

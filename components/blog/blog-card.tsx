@@ -29,7 +29,7 @@ export function BlogCard({
   return (
     <article
       className={cn(
-        "flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-ink/25",
+        "flex h-full min-w-0 card-pop flex-col overflow-hidden rounded-2xl border border-border bg-card",
         className
       )}
     >

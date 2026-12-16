@@ -10,6 +10,7 @@ import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
 import { cn } from "@/lib/utils"
 import type { ReelItem } from "@/types/home"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 type ReelCardProps = {
   item: ReelItem
@@ -82,7 +83,7 @@ function ReelCard({ item, isUnmuted, onToggleMute }: ReelCardProps) {
         }
       }}
       aria-label={`${isPlaying ? "Pause" : "Play"} ${item.label} reel`}
-      className="group relative flex aspect-reel w-[68vw] shrink-0 snap-start cursor-pointer select-none flex-col justify-between overflow-hidden rounded-2xl border border-border bg-secondary shadow-xs transition-transform duration-300 hover:scale-[1.02] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-yellow min-[360px]:w-[62vw] sm:w-[42vw] md:w-[28vw] lg:w-full lg:shrink"
+      className="group relative flex aspect-reel w-[68vw] shrink-0 cursor-pointer snap-start flex-col justify-between overflow-hidden rounded-2xl border border-border bg-secondary shadow-xs transition-transform duration-300 select-none hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-brand-yellow focus-visible:outline-hidden min-[360px]:w-[62vw] sm:w-[42vw] md:w-[28vw] lg:w-full lg:shrink"
     >
       <video
         ref={videoRef}
@@ -112,13 +113,15 @@ function ReelCard({ item, isUnmuted, onToggleMute }: ReelCardProps) {
             e.stopPropagation()
             onToggleMute(item.id)
           }}
-          aria-label={isUnmuted ? `Mute ${item.label} reel` : `Unmute ${item.label} reel`}
+          aria-label={
+            isUnmuted ? `Mute ${item.label} reel` : `Unmute ${item.label} reel`
+          }
           aria-pressed={isUnmuted}
           className={cn(
-            "flex size-8 items-center justify-center rounded-full transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-yellow min-[360px]:size-9",
+            "flex size-8 items-center justify-center rounded-full transition-all duration-200 focus-visible:ring-2 focus-visible:ring-brand-yellow focus-visible:outline-hidden min-[360px]:size-9",
             isUnmuted
-              ? "bg-brand-yellow text-ink shadow-md shadow-brand-yellow/30 scale-105"
-              : "bg-black/60 text-white backdrop-blur-xs hover:bg-black/80 hover:scale-105"
+              ? "scale-105 bg-brand-yellow text-ink shadow-md shadow-brand-yellow/30"
+              : "bg-black/60 text-white backdrop-blur-xs hover:scale-105 hover:bg-black/80"
           )}
         >
           {isUnmuted ? (
@@ -133,7 +136,7 @@ function ReelCard({ item, isUnmuted, onToggleMute }: ReelCardProps) {
       {!isPlaying && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/35 backdrop-blur-[2px] transition">
           <div className="flex size-12 items-center justify-center rounded-full bg-black/70 text-white shadow-lg">
-            <Play className="size-5 fill-white translate-x-0.5" />
+            <Play className="size-5 translate-x-0.5 fill-white" />
           </div>
         </div>
       )}
@@ -168,7 +171,7 @@ export function CreativeReels() {
             data-reveal="heading"
             className="max-w-2xl font-display text-[26px] leading-display font-medium tracking-display min-[360px]:text-[30px] sm:text-[32px] md:text-[44px]"
           >
-            {reels.headline}
+            <HighlightTitle text={reels.headline} />
           </h2>
           <p
             data-reveal="text"
@@ -180,7 +183,7 @@ export function CreativeReels() {
 
         <div
           data-reveal-group
-          className="mt-8 flex gap-3 overflow-x-auto overscroll-x-contain pb-3 pt-1 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[360px]:gap-4 sm:mt-10 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:pb-0"
+          className="mt-8 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto overscroll-x-contain pt-1 pb-3 min-[360px]:gap-4 sm:mt-10 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden"
         >
           {reels.items.map((item) => (
             <ReelCard

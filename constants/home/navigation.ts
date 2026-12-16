@@ -20,6 +20,7 @@ import {
 } from "lucide-react"
 
 import { siteContact } from "@/constants/site/contact"
+import { brand } from "@/lib/brand"
 
 export type NavLinkItem = {
   title: string
@@ -39,7 +40,7 @@ export type NavItem =
   | { type: "dropdown"; title: string; items: NavLinkItem[] }
   | { type: "groups"; title: string; groups: NavGroup[] }
 
-export const SITE_NAME = "Digi Carotene"
+export const SITE_NAME = brand.name
 
 export const mainNav: NavItem[] = [
   { type: "link", title: "Home", href: "/" },
@@ -135,8 +136,14 @@ export const mainNav: NavItem[] = [
         title: "Digital Marketing",
         href: "/services/digital-marketing",
         items: [
-          { title: "Performance Marketing", href: "/services/digital-marketing/performance-marketing" },
-          { title: "Growth Marketing", href: "/services/digital-marketing/growth-marketing" },
+          {
+            title: "Performance Marketing",
+            href: "/services/digital-marketing/performance-marketing",
+          },
+          {
+            title: "Growth Marketing",
+            href: "/services/digital-marketing/growth-marketing",
+          },
           {
             title: "Search Engine Optimization",
             href: "/services/digital-marketing/seo",
@@ -286,7 +293,7 @@ export const mainNav: NavItem[] = [
 export const contactHref = "/contact"
 export const growthAuditHref = "/growth-audit"
 
-/** WhatsApp deep link — number from digicarotene.com. */
+/** WhatsApp deep link — number from brand.manifest.json. */
 export const whatsappHref = siteContact.whatsappHref
 
 export { siteContact }

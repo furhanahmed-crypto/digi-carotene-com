@@ -1,3 +1,4 @@
+import { brand, brandAddressOneLine } from "@/lib/brand"
 import type {
   AudienceItem,
   DifferentiatorCard,
@@ -73,7 +74,7 @@ export const homeSections = {
       "lead generation agency Hyderabad",
     ] as const,
     siteName: "Digi Carotene",
-    urlPath: "www.digicarotene.com › digital-marketing",
+    urlPath: `www.${new URL(brand.url).host} › digital-marketing`,
     title:
       "Digi Carotene — Digital Marketing Agency in Hyderabad | Performance & Growth",
     ratingLine:
@@ -81,7 +82,10 @@ export const homeSections = {
     snippet:
       "Performance ads, growth marketing, SEO, social, web and activations — reported in leads, cost per customer and revenue, not likes.",
     tags: [
-      { label: "Performance", href: "/services/digital-marketing/performance-marketing" },
+      {
+        label: "Performance",
+        href: "/services/digital-marketing/performance-marketing",
+      },
       { label: "Growth", href: "/services/digital-marketing/growth-marketing" },
       { label: "SEO", href: "/services/digital-marketing/seo" },
       { label: "Social", href: "/services/digital-marketing/social" },
@@ -117,7 +121,8 @@ export const homeSections = {
   },
   servicePanels: {
     eyebrow: "Our services",
-    headline: "Performance and Growth Marketing, Powered by Every Digital Channel",
+    headline:
+      "Performance and Growth Marketing, Powered by Every Digital Channel",
     body: "We plan every channel around one goal: profitable growth. Performance marketing brings in customers today, growth marketing makes each one cheaper to win and more likely to return, and every other service feeds that engine.",
     panels: [
       {
@@ -238,7 +243,7 @@ export const homeSections = {
   hyderabadGlobal: {
     eyebrow: "Hyderabad + world",
     headline: "Rooted in Hyderabad. Working With Brands Worldwide.",
-    body: "Our team works from Dwaraka Pride, HITEC City, Madhapur, Hyderabad, and serves clients across Hyderabad, Secunderabad, Bangalore and international markets. Local clients get on-ground shoots, activations and same-city meetings. Global clients get a dedicated account manager, overlap hours in their time zone, and reporting in their currency.",
+    body: `Our team works from ${brand.address.building}, HITEC City, ${brand.address.locality}, ${brand.address.city}, and serves clients across Hyderabad, Secunderabad, Bangalore and international markets. Local clients get on-ground shoots, activations and same-city meetings. Global clients get a dedicated account manager, overlap hours in their time zone, and reporting in their currency.`,
     links: [
       {
         label: "Digital Marketing in Hyderabad",
@@ -403,8 +408,7 @@ export const homeSections = {
       },
       {
         question: "Where is Digi Carotene located?",
-        answer:
-          "Dwaraka Pride - Plot No. 4/1, Survey No. 64, Huda Techno Enclave, HITEC City, Madhapur, Hyderabad, Telangana 500081. We meet clients in person across Hyderabad and online worldwide.",
+        answer: `${brandAddressOneLine}. We meet clients in person across Hyderabad and online worldwide.`,
       },
     ] satisfies FaqItem[],
   },

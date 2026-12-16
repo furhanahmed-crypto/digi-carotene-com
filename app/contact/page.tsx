@@ -7,21 +7,20 @@ import { ArrowRight, Clock3, Mail, MapPin, Phone } from "lucide-react"
 
 import { PageHeader } from "@/components/shared/page-header"
 import { SectionLayout } from "@/components/shared/section-layout"
-import {
-  pageCreamDecor,
-  pageWhiteDecor,
-} from "@/components/shared/page-decors"
+import { pageCreamDecor, pageWhiteDecor } from "@/components/shared/page-decors"
 import { SectionMark } from "@/components/shared/section-mark"
 import { SocialLinks } from "@/components/shared/social-links"
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon"
 import { Button } from "@/components/ui/button"
 import { FormSelect } from "@/components/ui/form-select"
-import { siteContact, whatsappHref } from "@/constants/home/navigation"
 import {
-  buildThankYouHref,
-  enquiryServiceOptions,
-} from "@/lib/enquiry"
+  SITE_NAME,
+  siteContact,
+  whatsappHref,
+} from "@/constants/home/navigation"
+import { buildThankYouHref, enquiryServiceOptions } from "@/lib/enquiry"
 import { submitFormToSheet } from "@/lib/forms/submit-form"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 const budgetOptions = [
   "Under ₹50k / month",
@@ -107,7 +106,7 @@ export default function ContactPage() {
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Form first visually — fills the band; sticky so no empty void. */}
           <div className="order-1 lg:order-2 lg:col-span-7">
-            <div className="rounded-2xl border border-border bg-white p-6 shadow-sm lg:sticky lg:top-28 md:p-8 dark:bg-card">
+            <div className="rounded-2xl bg-white p-6 block-frame md:p-8 lg:sticky lg:top-28 dark:bg-card">
               <form onSubmit={handleSubmit} className="space-y-4">
                 <SectionMark>Free proposal</SectionMark>
                 <p className="text-sm text-muted-foreground">
@@ -216,7 +215,7 @@ export default function ContactPage() {
                 Hyderabad · Worldwide
               </p>
               <h2 className="mt-3 font-display text-[32px] leading-display font-medium tracking-display md:text-[40px]">
-                Reach us directly
+                <HighlightTitle text="Reach us directly" />
               </h2>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base">
                 Prefer a call or WhatsApp? Use the details below — or send the
@@ -266,7 +265,7 @@ export default function ContactPage() {
       <SectionLayout tone="white" decor={pageWhiteDecor}>
         <SectionMark>Visit us</SectionMark>
         <h2 className="mt-6 max-w-2xl font-display text-[28px] leading-display font-medium tracking-display md:text-4xl">
-          {siteContact.building}, HITEC City
+          <HighlightTitle text={`${siteContact.building}, HITEC City`} />
         </h2>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground md:text-base">
           <a
@@ -280,7 +279,7 @@ export default function ContactPage() {
         </p>
         <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-secondary/30 shadow-sm">
           <iframe
-            title="Digi Carotene office — Dwaraka Pride, HITEC City"
+            title={`${siteContact.building} office map — ${SITE_NAME}`}
             src={siteContact.mapsEmbedSrc}
             className="aspect-wide w-full border-0 md:aspect-ultrawide"
             loading="lazy"
@@ -308,7 +307,7 @@ function ContactChip({
 }) {
   const inner = (
     <>
-      <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-yellow text-ink">
+      <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-brand-yellow text-ink">
         {icon}
       </span>
       <span className="min-w-0">
@@ -331,12 +330,7 @@ function ContactChip({
 
   if (external) {
     return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noreferrer"
-        className={className}
-      >
+      <a href={href} target="_blank" rel="noreferrer" className={className}>
         {inner}
       </a>
     )

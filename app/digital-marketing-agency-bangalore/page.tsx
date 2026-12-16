@@ -18,7 +18,9 @@ import {
 import type { Metadata } from "next"
 import { metadataFor } from "@/lib/seo/page-meta"
 
-export const metadata: Metadata = metadataFor("/digital-marketing-agency-bangalore")
+export const metadata: Metadata = metadataFor(
+  "/digital-marketing-agency-bangalore"
+)
 
 const services = [
   {
@@ -113,7 +115,7 @@ export default function BangaloreAgencyPage() {
                   <article
                     key={item.title}
                     data-reveal="card"
-                    className="rounded-2xl border border-border bg-card p-6"
+                    className="card-pop rounded-2xl border border-border bg-card p-6"
                   >
                     <h3 className="font-display text-xl font-medium">
                       {item.title}
@@ -127,7 +129,7 @@ export default function BangaloreAgencyPage() {
             </Reveal>
           </div>
 
-          <div className="rounded-2xl border border-border bg-[#f3efe6] p-6 md:p-8 dark:bg-secondary">
+          <div className="rounded-2xl bg-[#f3efe6] p-6 block-frame md:p-8 dark:bg-secondary">
             <Reveal>
               <SectionMark data-reveal="eyebrow" tone="paper">
                 Presence

@@ -22,7 +22,7 @@ export function ScenarioCard({
   return (
     <article
       className={cn(
-        "relative flex h-full min-w-0 flex-col rounded-2xl border border-border bg-card shadow-sm transition-colors hover:border-ink/25",
+        "relative flex h-full min-w-0 card-pop flex-col rounded-2xl border border-border bg-card shadow-sm",
         isHome ? "p-6" : "overflow-hidden",
         className
       )}
@@ -43,7 +43,7 @@ export function ScenarioCard({
           </span>
         </div>
         <p className="mt-8 font-display text-4xl font-medium tracking-tight">
-          {item.headlineMetric}
+          <span className="num-highlight">{item.headlineMetric}</span>
         </p>
         <p className="mt-2 line-clamp-2 text-xs font-semibold tracking-label text-ink/55 uppercase dark:text-muted-foreground">
           {item.headlineMetricLabel}

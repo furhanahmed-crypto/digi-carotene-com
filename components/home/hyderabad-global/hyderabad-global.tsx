@@ -6,6 +6,7 @@ import { differentiatorsDecor } from "@/components/home/section-decors"
 import { Reveal } from "@/components/motion/reveal"
 import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 export function HyderabadGlobal() {
   const { hyderabadGlobal } = homeSections
@@ -20,7 +21,7 @@ export function HyderabadGlobal() {
           data-reveal="heading"
           className="mt-6 max-w-3xl min-w-0 font-display text-[26px] leading-display font-medium tracking-display break-words min-[360px]:text-[30px] sm:text-[32px] md:text-[44px]"
         >
-          {hyderabadGlobal.headline}
+          <HighlightTitle text={hyderabadGlobal.headline} />
         </h2>
         <p
           data-reveal="text"
@@ -34,9 +35,11 @@ export function HyderabadGlobal() {
               key={link.href}
               href={link.href}
               data-reveal="card"
-              className="group flex items-center justify-between rounded-2xl border border-border bg-card/90 px-5 py-4 shadow-sm transition-colors hover:border-brand-yellow/45"
+              className="group flex card-pop items-center justify-between rounded-2xl border border-border bg-card/90 px-5 py-4 shadow-sm"
             >
-              <span className="font-display text-lg font-medium">{link.label}</span>
+              <span className="font-display text-lg font-medium">
+                {link.label}
+              </span>
               <ArrowUpRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           ))}

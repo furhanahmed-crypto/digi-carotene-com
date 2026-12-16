@@ -250,7 +250,7 @@ export const websiteDevHydWhy = {
     },
     {
       title: "Local team you can meet",
-      body: "Our office is in Dwaraka Pride, HITEC City. Meet us in person or on a call, and shoot on location with our studio team.",
+      body: `Our office is in ${siteContact.building}, HITEC City. Meet us in person or on a call, and shoot on location with our studio team.`,
     },
     {
       title: "Support after launch",
@@ -295,8 +295,7 @@ export const websiteDevHydAreas = {
 export const websiteDevHydFaqs = [
   {
     question: "How much does website development cost in Hyderabad?",
-    answer:
-      "Cost depends on the number of pages, features such as booking or payments, and whether you need tracking, Google Business Profile setup and SEO. Digi Carotene has fixed-scope Silver, Gold and Diamond packages plus custom quotes for platforms. Call +91 99598 20874 and we will tell you the exact price for your business on a 10-minute call.",
+    answer: `Cost depends on the number of pages, features such as booking or payments, and whether you need tracking, Google Business Profile setup and SEO. Digi Carotene has fixed-scope Silver, Gold and Diamond packages plus custom quotes for platforms. Call ${siteContact.phoneDisplay} and we will tell you the exact price for your business on a 10-minute call.`,
   },
   {
     question: "How long does it take to build a business website?",

@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils"
 
 import { FeaturedResultCard } from "./featured-result-card"
 import { SearchQueryTyper } from "./search-query-typer"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 const signals = [
   {
@@ -46,17 +47,14 @@ export function SearchRanking() {
     <SectionLayout tone="cream" decor={searchRankingDecor}>
       <Reveal>
         <div className="mx-auto mb-12 max-w-3xl text-center">
-          <SectionMark
-            data-reveal="eyebrow"
-            adornment={<ChatCitationMotif />}
-          >
+          <SectionMark data-reveal="eyebrow" adornment={<ChatCitationMotif />}>
             {searchRanking.eyebrow}
           </SectionMark>
           <h2
             data-reveal="heading"
             className="mt-5 font-display text-[28px] leading-heading font-medium tracking-display md:text-[40px]"
           >
-            {searchRanking.headline}
+            <HighlightTitle text={searchRanking.headline} />
           </h2>
           <p
             data-reveal="text"
@@ -88,7 +86,11 @@ export function SearchRanking() {
                       iconWrap
                     )}
                   >
-                    <Icon className="size-3.5" aria-hidden="true" strokeWidth={2.25} />
+                    <Icon
+                      className="size-3.5"
+                      aria-hidden="true"
+                      strokeWidth={2.25}
+                    />
                   </span>
                   {label}
                 </li>

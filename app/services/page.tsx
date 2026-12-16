@@ -22,6 +22,7 @@ import {
 } from "@/constants/inner/services-hub"
 import { metadataFor } from "@/lib/seo/page-meta"
 import { cn } from "@/lib/utils"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 export const metadata: Metadata = metadataFor("/services")
 
@@ -61,7 +62,7 @@ export default function ServicesHubPage() {
                 key={group.title}
                 data-reveal="card"
                 className={cn(
-                  "flex h-full flex-col rounded-2xl border border-t-4 border-border bg-card p-6 md:p-8",
+                  "flex h-full card-pop flex-col rounded-2xl border border-t-4 border-border bg-card p-6 md:p-8",
                   groupAccents[index % groupAccents.length]
                 )}
               >
@@ -69,7 +70,7 @@ export default function ServicesHubPage() {
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h2 className="mt-3 font-display text-2xl leading-title font-medium md:text-[28px]">
-                  {group.title}
+                  <HighlightTitle text={group.title} />
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {group.summary}
@@ -111,7 +112,7 @@ export default function ServicesHubPage() {
             <article
               key={question}
               data-reveal="card"
-              className="rounded-2xl border border-border bg-card p-6"
+              className="card-pop rounded-2xl border border-border bg-card p-6"
             >
               <p className="text-xs font-medium tracking-label text-muted-foreground uppercase">
                 {String(index + 1).padStart(2, "0")}
@@ -140,7 +141,7 @@ export default function ServicesHubPage() {
             <article
               key={pkg.title}
               data-reveal="card"
-              className="flex h-full flex-col rounded-2xl border border-border bg-card p-6"
+              className="flex h-full card-pop flex-col rounded-2xl border border-border bg-card p-6"
             >
               <h3 className="font-display text-2xl leading-title font-medium">
                 {pkg.title}

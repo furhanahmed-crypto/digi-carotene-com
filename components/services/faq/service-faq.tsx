@@ -16,6 +16,7 @@ import {
   faqTriggerClassName,
 } from "@/constants/ui/faq-accordion"
 import type { ServiceFaq } from "@/types/services"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 type ServiceFaqSectionProps = {
   name: string
@@ -45,7 +46,7 @@ export function ServiceFaqSection({ name, faqs }: ServiceFaqSectionProps) {
               data-reveal="heading"
               className="mt-3 max-w-md font-display text-[32px] leading-display font-medium tracking-display md:text-[44px]"
             >
-              Questions we hear most.
+              <HighlightTitle text="Questions we hear most." />
             </h2>
             <div
               data-reveal="image"
@@ -60,7 +61,7 @@ export function ServiceFaqSection({ name, faqs }: ServiceFaqSectionProps) {
               data-reveal-group
               multiple={false}
               defaultValue={faqs.length > 0 ? ["faq-0"] : []}
-              className="overflow-hidden rounded-2xl border border-ink/10 bg-background shadow-[0_18px_50px_rgba(17,17,17,0.08)] dark:border-border dark:bg-card dark:shadow-none"
+              className="overflow-hidden rounded-2xl bg-background block-frame dark:bg-card"
             >
               {faqs.map((faq, index) => (
                 <AccordionItem

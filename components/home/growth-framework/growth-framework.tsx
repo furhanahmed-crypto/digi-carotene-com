@@ -3,6 +3,7 @@ import { homeSections } from "@/constants/home/sections"
 import { Reveal } from "@/components/motion/reveal"
 import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 export function GrowthFramework() {
   const { framework } = homeSections
@@ -15,7 +16,7 @@ export function GrowthFramework() {
           data-reveal="heading"
           className="mt-6 max-w-3xl min-w-0 font-display text-[26px] leading-display font-medium tracking-display break-words min-[360px]:text-[30px] sm:text-[32px] md:text-[44px]"
         >
-          {framework.headline}
+          <HighlightTitle text={framework.headline} />
         </h2>
         <p data-reveal="text" className="mt-4 max-w-2xl text-muted-foreground">
           {framework.body}
@@ -29,7 +30,7 @@ export function GrowthFramework() {
             <article
               key={step.number}
               data-reveal="card"
-              className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card/90 p-6 shadow-sm backdrop-blur-[1px] md:p-7 dark:bg-secondary"
+              className="relative flex h-full card-pop flex-col overflow-hidden rounded-2xl border border-border bg-card/90 p-6 shadow-sm backdrop-blur-[1px] md:p-7 dark:bg-secondary"
             >
               <span
                 className="pointer-events-none absolute -top-4 -right-2 font-display text-[100px] leading-none font-medium text-foreground/5"
@@ -37,7 +38,7 @@ export function GrowthFramework() {
               >
                 {step.number}
               </span>
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-yellow text-sm font-semibold text-ink">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-brand-yellow text-sm font-semibold text-ink">
                 {step.number}
               </span>
               <h3 className="mt-5 font-display text-2xl font-medium">

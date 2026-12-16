@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { heroDecor } from "@/components/home/section-decors"
 import { HeroHeadlineAccent } from "./hero-headline-accent"
 import { HeroMosaic } from "./hero-mosaic"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 export function AgencyHero() {
   const { hero } = homeSections
@@ -36,7 +37,7 @@ export function AgencyHero() {
               data-reveal="heading"
               className="mt-4 font-display text-[26px] leading-display-sm font-medium tracking-display break-words min-[360px]:text-[30px] sm:text-[32px] md:mt-5 md:text-5xl lg:text-[56px]"
             >
-              {hero.headline}
+              <HighlightTitle text={hero.headline} />
             </h1>
 
             <p
@@ -54,7 +55,10 @@ export function AgencyHero() {
               {hero.body}
             </p>
 
-            <div data-reveal="cta" className="mt-6 flex flex-col gap-3 min-[400px]:flex-row min-[400px]:flex-wrap sm:mt-8">
+            <div
+              data-reveal="cta"
+              className="mt-6 flex flex-col gap-3 min-[400px]:flex-row min-[400px]:flex-wrap sm:mt-8"
+            >
               <OpenGrowthAuditButton
                 label={hero.primaryCta.label}
                 ctaLocation="home_hero"

@@ -153,7 +153,7 @@ export default function HyderabadAgencyPage() {
                     key={item.title}
                     href={item.href}
                     data-reveal="card"
-                    className="group rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/30"
+                    className="group card-pop rounded-2xl border border-border bg-card p-6"
                   >
                     <h3 className="font-display text-xl font-medium group-hover:underline">
                       {item.title}
@@ -177,7 +177,7 @@ export default function HyderabadAgencyPage() {
 
           <StaticReviews title="What Hyderabad Clients Say" />
 
-          <div className="rounded-2xl border border-border bg-[#f3efe6] p-6 md:p-8 dark:bg-secondary">
+          <div className="rounded-2xl bg-[#f3efe6] p-6 block-frame md:p-8 dark:bg-secondary">
             <Reveal>
               <SectionMark data-reveal="eyebrow" tone="paper">
                 Visit us

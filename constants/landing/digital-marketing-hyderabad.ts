@@ -224,7 +224,7 @@ export const dmHydWhy = {
     },
     {
       title: "A team you can meet",
-      body: "Our office is in Dwaraka Pride, HITEC City. Meet us in person, and we shoot on location across Hyderabad.",
+      body: `Our office is in ${siteContact.building}, HITEC City. Meet us in person, and we shoot on location across Hyderabad.`,
     },
   ],
 } as const
@@ -265,8 +265,7 @@ export const dmHydAreas = {
 export const dmHydFaqs = [
   {
     question: "How much does digital marketing cost in Hyderabad?",
-    answer:
-      "Cost depends on which channels you need, how much content we produce each month and your ad budget. Ad spend is paid directly to Google and Meta, separate from our management fee. We do not sell fixed packages: call +91 99598 20874 and we will share a plan and a fixed monthly fee for your business.",
+    answer: `Cost depends on which channels you need, how much content we produce each month and your ad budget. Ad spend is paid directly to Google and Meta, separate from our management fee. We do not sell fixed packages: call ${siteContact.phoneDisplay} and we will share a plan and a fixed monthly fee for your business.`,
   },
   {
     question:

@@ -3,6 +3,7 @@ import { frameworkDecor } from "@/components/home/section-decors"
 import { Reveal } from "@/components/motion/reveal"
 import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 export function GrowthEngine() {
   const { growthEngine } = homeSections
@@ -15,7 +16,7 @@ export function GrowthEngine() {
           data-reveal="heading"
           className="mt-6 max-w-3xl min-w-0 font-display text-[26px] leading-display font-medium tracking-display break-words min-[360px]:text-[30px] sm:text-[32px] md:text-[44px]"
         >
-          {growthEngine.headline}
+          <HighlightTitle text={growthEngine.headline} />
         </h2>
         <p data-reveal="text" className="mt-4 max-w-2xl text-muted-foreground">
           {growthEngine.body}
@@ -29,9 +30,9 @@ export function GrowthEngine() {
             <li
               key={stage.number}
               data-reveal="card"
-              className="rounded-2xl border border-border bg-background/90 p-6 shadow-sm"
+              className="card-pop rounded-2xl border border-border bg-background/90 p-6 shadow-sm"
             >
-              <span className="inline-flex size-9 items-center justify-center rounded-full bg-brand-yellow text-sm font-semibold text-ink">
+              <span className="inline-flex size-9 items-center justify-center rounded-full border-2 border-ink bg-brand-yellow text-sm font-semibold text-ink">
                 {stage.number}
               </span>
               <h3 className="mt-4 font-display text-xl font-medium">

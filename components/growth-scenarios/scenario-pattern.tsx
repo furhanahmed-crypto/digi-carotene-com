@@ -1,3 +1,4 @@
+import { HighlightTitle } from "@/components/shared/highlight-title"
 type ScenarioPatternProps = {
   pattern: Record<string, string>
 }
@@ -18,13 +19,13 @@ export function ScenarioPattern({ pattern }: ScenarioPatternProps) {
   return (
     <section id="business-pattern" className="scroll-mt-28 pt-10">
       <h2 className="font-display text-[26px] leading-heading font-medium tracking-display md:text-[32px]">
-        Business Pattern
+        <HighlightTitle text="Business Pattern" />
       </h2>
       <dl className="mt-5 grid gap-4 sm:grid-cols-2">
         {entries.map(([key, value]) => (
           <div
             key={key}
-            className="rounded-2xl border border-border bg-secondary/30 p-4"
+            className="card-pop rounded-2xl border border-border bg-secondary/30 p-4"
           >
             <dt className="text-xs font-medium tracking-label text-muted-foreground uppercase">
               {labels[key] ?? key}

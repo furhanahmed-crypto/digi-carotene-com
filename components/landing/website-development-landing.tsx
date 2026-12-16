@@ -35,6 +35,7 @@ import {
   bannerCtaSecondaryClassName,
 } from "@/constants/ui/banner-cta"
 import { cn } from "@/lib/utils"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 /** Decorative desktop browser — landscape site preview (not a phone frame). */
 function BrowserMockup() {
@@ -155,7 +156,10 @@ export function WebsiteDevelopmentLanding() {
               <OpenEnquiryButton
                 label="Enquire now"
                 serviceName="Website Development"
-                className={cn(bannerCtaPrimaryClassName, "hidden lg:inline-flex")}
+                className={cn(
+                  bannerCtaPrimaryClassName,
+                  "hidden lg:inline-flex"
+                )}
               />
             </div>
             <p
@@ -183,7 +187,7 @@ export function WebsiteDevelopmentLanding() {
 
       <SectionLayout tone="cream" decor={pageCreamDecor}>
         <Reveal className="grid gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
-          <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
             <SectionMark data-reveal="eyebrow">
               {websiteDevHydPain.eyebrow}
             </SectionMark>
@@ -191,7 +195,7 @@ export function WebsiteDevelopmentLanding() {
               data-reveal="heading"
               className="mt-6 font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
             >
-              {websiteDevHydPain.title}
+              <HighlightTitle text={websiteDevHydPain.title} />
             </h2>
             <p
               data-reveal="text"
@@ -210,7 +214,7 @@ export function WebsiteDevelopmentLanding() {
                 <span className="text-xs font-medium tracking-label text-muted-foreground uppercase">
                   {item.label}
                 </span>
-                <p className="mt-2 font-display text-lg font-medium leading-title">
+                <p className="mt-2 font-display text-lg leading-title font-medium">
                   {item.title}
                 </p>
                 <p className="mt-2 text-base leading-body text-muted-foreground">
@@ -231,7 +235,7 @@ export function WebsiteDevelopmentLanding() {
             data-reveal="heading"
             className="mt-6 max-w-3xl font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
           >
-            {websiteDevHydServices.title}
+            <HighlightTitle text={websiteDevHydServices.title} />
           </h2>
           <p
             data-reveal="text"
@@ -253,7 +257,7 @@ export function WebsiteDevelopmentLanding() {
               <article
                 key={item.title}
                 data-reveal="card"
-                className="border border-line bg-background p-6"
+                className="card-pop rounded-2xl border border-line bg-background p-6"
               >
                 <h3 className="font-display text-[21px] leading-title font-medium">
                   {item.title}
@@ -276,7 +280,7 @@ export function WebsiteDevelopmentLanding() {
             data-reveal="heading"
             className="mt-6 max-w-3xl font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
           >
-            {websiteDevHydPackages.title}
+            <HighlightTitle text={websiteDevHydPackages.title} />
           </h2>
           <p
             data-reveal="text"
@@ -295,7 +299,7 @@ export function WebsiteDevelopmentLanding() {
                 className={cn(
                   "flex flex-col border bg-background p-6",
                   pkg.highlighted
-                    ? "border-brand-yellow border-2 shadow-[0_0_0_1px_var(--brand-yellow)]"
+                    ? "border-2 border-brand-yellow shadow-[0_0_0_1px_var(--brand-yellow)]"
                     : "border-line"
                 )}
               >
@@ -346,7 +350,7 @@ export function WebsiteDevelopmentLanding() {
                     )
                   })}
                 </ul>
-                <p className="mt-6 text-sm font-semibold tracking-label uppercase text-muted-foreground">
+                <p className="mt-6 text-sm font-semibold tracking-label text-muted-foreground uppercase">
                   {pkg.priceLabel}
                 </p>
                 <Button
@@ -395,7 +399,7 @@ export function WebsiteDevelopmentLanding() {
             data-reveal="heading"
             className="mt-6 max-w-3xl font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
           >
-            {websiteDevHydTimeline.title}
+            <HighlightTitle text={websiteDevHydTimeline.title} />
           </h2>
           <p
             data-reveal="text"
@@ -429,7 +433,7 @@ export function WebsiteDevelopmentLanding() {
             data-reveal="heading"
             className="mt-6 max-w-3xl font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
           >
-            {websiteDevHydIndustries.title}
+            <HighlightTitle text={websiteDevHydIndustries.title} />
           </h2>
           <p
             data-reveal="text"
@@ -437,10 +441,7 @@ export function WebsiteDevelopmentLanding() {
           >
             {websiteDevHydIndustries.body}
           </p>
-          <ul
-            data-reveal-group
-            className="mt-10 flex flex-wrap gap-2.5"
-          >
+          <ul data-reveal-group className="mt-10 flex flex-wrap gap-2.5">
             {websiteDevHydIndustries.pills.map((pill) => (
               <li key={pill.label} data-reveal="card">
                 <Link
@@ -464,17 +465,14 @@ export function WebsiteDevelopmentLanding() {
             data-reveal="heading"
             className="mt-6 max-w-3xl font-display text-[28px] leading-heading font-medium tracking-display md:text-4xl"
           >
-            {websiteDevHydWhy.title}
+            <HighlightTitle text={websiteDevHydWhy.title} />
           </h2>
-          <div
-            data-reveal-group
-            className="mt-12 grid gap-5 sm:grid-cols-2"
-          >
+          <div data-reveal-group className="mt-12 grid gap-5 sm:grid-cols-2">
             {websiteDevHydWhy.items.map((item) => (
               <article
                 key={item.title}
                 data-reveal="card"
-                className="border border-line bg-background p-6"
+                className="card-pop rounded-2xl border border-line bg-background p-6"
               >
                 <h3 className="font-display text-[21px] leading-title font-medium">
                   {item.title}
@@ -503,7 +501,7 @@ export function WebsiteDevelopmentLanding() {
               data-reveal="heading"
               className="mt-6 font-display text-[28px] leading-heading font-medium tracking-display text-ink md:text-4xl dark:text-foreground"
             >
-              {websiteDevHydClosing.title}
+              <HighlightTitle text={websiteDevHydClosing.title} />
             </h2>
             <p
               data-reveal="text"
@@ -533,7 +531,10 @@ export function WebsiteDevelopmentLanding() {
               <OpenEnquiryButton
                 label="Enquire now"
                 serviceName="Website Development"
-                className={cn(bannerCtaPrimaryClassName, "hidden lg:inline-flex")}
+                className={cn(
+                  bannerCtaPrimaryClassName,
+                  "hidden lg:inline-flex"
+                )}
               />
               <Button
                 nativeButton={false}
@@ -556,13 +557,16 @@ export function WebsiteDevelopmentLanding() {
           </div>
           <address
             data-reveal="card"
-            className="not-italic border border-ink/15 bg-paper/70 p-6 text-sm leading-body text-ink/80 dark:border-border dark:bg-card dark:text-muted-foreground"
+            className="border border-ink/15 bg-paper/70 p-6 text-sm leading-body text-ink/80 not-italic dark:border-border dark:bg-card dark:text-muted-foreground"
           >
             <p>
               <span className="font-medium text-ink dark:text-foreground">
                 Phone:{" "}
               </span>
-              <a href={siteContact.phoneHref} className="underline-offset-2 hover:underline">
+              <a
+                href={siteContact.phoneHref}
+                className="underline-offset-2 hover:underline"
+              >
                 {siteContact.phoneDisplay}
               </a>
             </p>
@@ -576,8 +580,7 @@ export function WebsiteDevelopmentLanding() {
                 rel="noreferrer"
                 className="underline-offset-2 hover:underline"
               >
-                Dwaraka Pride, Plot No. 4/1, Huda Techno Enclave, HITEC City,
-                Madhapur, Hyderabad, Telangana 500081
+                {siteContact.addressShort}
               </a>
             </p>
             <p className="mt-3">
@@ -590,7 +593,10 @@ export function WebsiteDevelopmentLanding() {
               <span className="font-medium text-ink dark:text-foreground">
                 Email:{" "}
               </span>
-              <a href={siteContact.emailHref} className="underline-offset-2 hover:underline">
+              <a
+                href={siteContact.emailHref}
+                className="underline-offset-2 hover:underline"
+              >
                 {siteContact.email}
               </a>
             </p>

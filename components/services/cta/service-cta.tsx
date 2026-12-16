@@ -5,6 +5,7 @@ import { ConversationActions } from "@/components/enquiry/conversation-actions"
 import { pageCtaDecor } from "@/components/shared/page-decors"
 import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 type ServiceCtaProps = {
   name: string
@@ -22,7 +23,7 @@ export function ServiceCta({ name }: ServiceCtaProps) {
           data-reveal="heading"
           className="mt-6 max-w-3xl font-display text-4xl leading-display-sm font-medium tracking-display md:text-[52px]"
         >
-          Ready to put {name} to work?
+          <HighlightTitle text={`Ready to put ${name} to work?`} />
         </h2>
         <p
           data-reveal="text"

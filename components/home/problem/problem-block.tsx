@@ -3,6 +3,7 @@ import { searchRankingDecor } from "@/components/home/section-decors"
 import { Reveal } from "@/components/motion/reveal"
 import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 export function ProblemBlock() {
   const { problem } = homeSections
@@ -15,7 +16,7 @@ export function ProblemBlock() {
           data-reveal="heading"
           className="mt-6 max-w-3xl min-w-0 font-display text-[26px] leading-display font-medium tracking-display break-words min-[360px]:text-[30px] sm:text-[32px] md:text-[44px]"
         >
-          {problem.headline}
+          <HighlightTitle text={problem.headline} />
         </h2>
         <p
           data-reveal="text"

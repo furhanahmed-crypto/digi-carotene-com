@@ -5,7 +5,7 @@ type ScenarioQuickAnswerProps = {
 export function ScenarioQuickAnswer({ text }: ScenarioQuickAnswerProps) {
   return (
     <aside>
-      <div className="rounded-2xl border border-ink/10 bg-brand-yellow/30 p-5 md:p-6 dark:bg-brand-yellow/15">
+      <div className="rounded-2xl bg-brand-yellow/30 p-5 block-frame-sm md:p-6 dark:bg-brand-yellow/15">
         <p className="text-xs font-medium tracking-widest text-ink/70 uppercase dark:text-muted-foreground">
           Quick answer
         </p>

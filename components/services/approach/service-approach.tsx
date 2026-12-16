@@ -5,6 +5,7 @@ import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
 import { cn } from "@/lib/utils"
 import type { ServiceApproachStep } from "@/types/services"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 type ServiceApproachProps = {
   steps: ServiceApproachStep[]
@@ -27,7 +28,7 @@ export function ServiceApproach({ steps }: ServiceApproachProps) {
           data-reveal="heading"
           className="mt-6 max-w-3xl font-display text-[32px] leading-display font-medium tracking-display md:text-[44px]"
         >
-          How we implement it.
+          <HighlightTitle text="How we implement it." />
         </h2>
         <p data-reveal="text" className="mt-4 max-w-2xl text-muted-foreground">
           A clear sequence from diagnosis to optimisation — not a black-box
@@ -44,7 +45,7 @@ export function ServiceApproach({ steps }: ServiceApproachProps) {
               <article
                 key={step.title}
                 data-reveal="card"
-                className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card/90 p-6 shadow-sm backdrop-blur-[1px] md:p-7 dark:bg-secondary"
+                className="relative flex h-full card-pop flex-col overflow-hidden rounded-2xl border border-border bg-card/90 p-6 shadow-sm backdrop-blur-[1px] md:p-7 dark:bg-secondary"
               >
                 <span
                   className="pointer-events-none absolute -top-4 -right-2 font-display text-[100px] leading-none font-medium text-foreground/5"
@@ -52,7 +53,7 @@ export function ServiceApproach({ steps }: ServiceApproachProps) {
                 >
                   {number}
                 </span>
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-yellow text-sm font-semibold text-ink">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-brand-yellow text-sm font-semibold text-ink">
                   {number}
                 </span>
                 <h3 className="mt-5 font-display text-2xl font-medium">

@@ -1,6 +1,7 @@
 import type { GrowthScenario } from "@/types/growth-scenario"
+import { buildPublisherJsonLd, SITE_URL } from "@/lib/brand"
 
-const site = "https://digicarotene.com"
+const site = SITE_URL
 
 export function buildScenarioJsonLd(scenario: GrowthScenario) {
   const pageUrl = `${site}/growth-scenarios/${scenario.slug}`
@@ -12,19 +13,8 @@ export function buildScenarioJsonLd(scenario: GrowthScenario) {
       headline: scenario.h1,
       description: scenario.metaDescription,
       image: `${site}/growth-scenarios/${scenario.slug}/cover.webp`,
-      author: {
-        "@type": "Organization",
-        name: "Digi Carotene",
-        url: site,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "Digi Carotene",
-        logo: {
-          "@type": "ImageObject",
-          url: `${site}/logo/dc-logo-light.png`,
-        },
-      },
+      author: buildPublisherJsonLd(),
+      publisher: buildPublisherJsonLd(),
       mainEntityOfPage: pageUrl,
       keywords: scenario.metaKeywords.join(", "),
     })

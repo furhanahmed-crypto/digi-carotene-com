@@ -3,6 +3,7 @@ import { Reveal } from "@/components/motion/reveal"
 import { pageWhiteDecor } from "@/components/shared/page-decors"
 import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 type ServiceAudiencesProps = {
   items: string[]
@@ -13,10 +14,7 @@ export function ServiceAudiences({ items }: ServiceAudiencesProps) {
   return (
     <SectionLayout tone="white" decor={pageWhiteDecor}>
       <Reveal>
-        <SectionMark
-          data-reveal="eyebrow"
-          adornment={<HandshakeMotif />}
-        >
+        <SectionMark data-reveal="eyebrow" adornment={<HandshakeMotif />}>
           Fit
         </SectionMark>
         <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -24,7 +22,7 @@ export function ServiceAudiences({ items }: ServiceAudiencesProps) {
             data-reveal="heading"
             className="max-w-2xl font-display text-[32px] leading-display font-medium tracking-display md:text-[44px]"
           >
-            Particularly effective for.
+            <HighlightTitle text="Particularly effective for." />
           </h2>
           <p
             data-reveal="text"
@@ -42,12 +40,12 @@ export function ServiceAudiences({ items }: ServiceAudiencesProps) {
             <article
               key={item}
               data-reveal="card"
-              className="h-full rounded-2xl border border-border bg-card/90 p-5 shadow-sm backdrop-blur-[1px] dark:bg-secondary"
+              className="h-full card-pop rounded-2xl border border-border bg-card/90 p-5 shadow-sm backdrop-blur-[1px] dark:bg-secondary"
             >
               <span className="font-display text-2xl font-medium text-brand-yellow">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <p className="mt-3 font-display text-lg font-medium leading-snug md:text-xl">
+              <p className="mt-3 font-display text-lg leading-snug font-medium md:text-xl">
                 {item}
               </p>
             </article>

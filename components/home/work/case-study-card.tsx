@@ -15,10 +15,10 @@ export function CaseStudyCard({
   summary,
 }: CaseStudyCardProps) {
   return (
-    <article className="flex h-full min-h-[420px] flex-col border border-line bg-background">
+    <article className="flex h-full min-h-[420px] card-pop flex-col overflow-hidden rounded-2xl border border-line bg-background">
       <div className="relative shrink-0 overflow-hidden">
         <span
-          className="bg-carotene absolute top-0 left-0 z-10 h-full w-1"
+          className="absolute top-0 left-0 z-10 h-full w-1 bg-carotene"
           aria-hidden="true"
         />
         <ImagePlaceholder

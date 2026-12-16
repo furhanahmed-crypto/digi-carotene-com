@@ -13,6 +13,7 @@ import { GrowthAuditProvider } from "@/components/growth-audit/growth-audit-prov
 import { ThemeProvider } from "@/components/theme-provider"
 import { SmoothScrollProvider } from "@/components/shared/smooth-scroll-provider"
 import { cn } from "@/lib/utils"
+import { brand, SITE_URL } from "@/lib/brand"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -27,31 +28,28 @@ const fontMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://digicarotene.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Digital Marketing Agency in Hyderabad | Digi Carotene",
-    template: "%s | Digi Carotene",
+    default: brand.seo.defaultTitle,
+    template: brand.seo.titleTemplate,
   },
-  description:
-    "SEO, AI search (GEO/AEO), ads, social media, websites and BTL activations for 300+ brands in Hyderabad and worldwide. Get a free audit.",
-  applicationName: "Digi Carotene",
+  description: brand.seo.defaultDescription,
+  applicationName: brand.name,
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
-    locale: "en_IN",
-    url: "https://digicarotene.com",
-    siteName: "Digi Carotene",
-    title: "Digital Marketing Agency in Hyderabad | Digi Carotene",
-    description:
-      "SEO, AI search (GEO/AEO), ads, social media, websites and BTL activations for 300+ brands in Hyderabad and worldwide.",
+    locale: brand.seo.locale,
+    url: SITE_URL,
+    siteName: brand.name,
+    title: brand.seo.defaultTitle,
+    description: brand.seo.ogDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital Marketing Agency in Hyderabad | Digi Carotene",
-    description:
-      "Performance and growth marketing for Hyderabad and global brands — reported in leads and revenue.",
+    title: brand.seo.defaultTitle,
+    description: brand.seo.twitterDescription,
   },
   robots: {
     index: true,
@@ -60,13 +58,13 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/favicon/icon-light.png?v=4",
+        url: `${brand.favicon.light}?v=${brand.favicon.version}`,
         type: "image/png",
         sizes: "512x512",
         media: "(prefers-color-scheme: light)",
       },
       {
-        url: "/favicon/icon-dark.png?v=4",
+        url: `${brand.favicon.dark}?v=${brand.favicon.version}`,
         type: "image/png",
         sizes: "512x512",
         media: "(prefers-color-scheme: dark)",
@@ -74,7 +72,7 @@ export const metadata: Metadata = {
     ],
     apple: [
       {
-        url: "/favicon/apple-touch-icon.png?v=4",
+        url: `${brand.favicon.apple}?v=${brand.favicon.version}`,
         sizes: "180x180",
         type: "image/png",
       },
@@ -85,7 +83,7 @@ export const metadata: Metadata = {
 /** Static export cannot read cookies — default light; client ThemeProvider syncs. */
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#FAFAF8",
+  themeColor: brand.theme.paper,
 }
 
 export default function RootLayout({

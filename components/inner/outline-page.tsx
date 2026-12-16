@@ -110,7 +110,7 @@ export function OutlinePage({
               <article
                 key={question}
                 data-reveal="card"
-                className="rounded-2xl border border-border bg-card p-6"
+                className="card-pop rounded-2xl border border-border bg-card p-6"
               >
                 <h3 className="font-display text-lg font-medium">{question}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">

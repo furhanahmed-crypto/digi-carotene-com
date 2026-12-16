@@ -1,5 +1,6 @@
 import { BlogTable } from "@/components/blog/blog-table"
 import type { ScenarioResults } from "@/types/growth-scenario"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 type ScenarioResultsTableProps = {
   title: string
@@ -34,7 +35,7 @@ export function ScenarioResultsTable({
   return (
     <section id="results" className="scroll-mt-28 pt-10">
       <h2 className="font-display text-[26px] leading-heading font-medium tracking-display md:text-[32px]">
-        {title}
+        <HighlightTitle text={title} />
       </h2>
       <BlogTable headers={table.headers} rows={table.rows} caption={title} />
     </section>

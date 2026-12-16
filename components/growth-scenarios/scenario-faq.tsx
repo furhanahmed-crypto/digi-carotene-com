@@ -5,6 +5,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import type { ScenarioFaq } from "@/types/growth-scenario"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 type ScenarioFaqSectionProps = {
   faqs: ScenarioFaq[]
@@ -16,12 +17,12 @@ export function ScenarioFaqSection({ faqs }: ScenarioFaqSectionProps) {
   return (
     <section id="faqs" className="scroll-mt-28 border-t border-border pt-12">
       <h2 className="font-display text-[26px] leading-heading font-medium tracking-display md:text-[32px]">
-        FAQs
+        <HighlightTitle text="FAQs" />
       </h2>
       <Accordion
         multiple={false}
         defaultValue={["faq-0"]}
-        className="mt-6 overflow-hidden rounded-2xl border border-border bg-background"
+        className="mt-6 overflow-hidden rounded-2xl bg-background block-frame"
       >
         {faqs.map((faq, index) => (
           <AccordionItem

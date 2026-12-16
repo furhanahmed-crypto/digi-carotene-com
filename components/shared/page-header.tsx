@@ -4,6 +4,7 @@ import { Reveal } from "@/components/motion/reveal"
 import { pageHeaderDecor } from "@/components/shared/page-decors"
 import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 import { cn } from "@/lib/utils"
 
 type PageHeaderProps = {
@@ -44,10 +45,7 @@ export function PageHeader({
       tone="yellow"
       size="hero"
       decor={decor}
-      className={cn(
-        size === "banner" && "pb-10 md:pb-12",
-        className
-      )}
+      className={cn(size === "banner" && "pb-10 md:pb-12", className)}
       aria-label="Page header"
     >
       <Reveal className="max-w-4xl">
@@ -60,7 +58,7 @@ export function PageHeader({
             data-reveal="heading"
             className="mt-6 font-display text-4xl leading-display-sm font-medium tracking-display text-ink md:text-[52px] lg:text-6xl dark:text-foreground"
           >
-            {title}
+            <HighlightTitle text={title} />
           </h1>
         ) : null}
 
@@ -77,7 +75,10 @@ export function PageHeader({
         ) : null}
 
         {actions ? (
-          <div data-reveal="cta" className="mt-8 flex flex-col items-start gap-3">
+          <div
+            data-reveal="cta"
+            className="mt-8 flex flex-col items-start gap-3"
+          >
             {actions}
           </div>
         ) : null}

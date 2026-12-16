@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/types/blog"
+import { buildPublisherJsonLd, SITE_URL } from "@/lib/brand"
 
-const site = "https://digicarotene.com"
+const site = SITE_URL
 
 export function buildBlogJsonLd(post: BlogPost) {
   const pageUrl = `${site}/blog/${post.slug}`
@@ -22,11 +23,7 @@ export function buildBlogJsonLd(post: BlogPost) {
           ? post.author.linkedIn
           : undefined,
       },
-      publisher: {
-        "@type": "Organization",
-        name: "Digi Carotene",
-        logo: { "@type": "ImageObject", url: `${site}/logo/dc-logo-light.png` },
-      },
+      publisher: buildPublisherJsonLd(),
       mainEntityOfPage: pageUrl,
       keywords: post.metaKeywords.join(", "),
     })

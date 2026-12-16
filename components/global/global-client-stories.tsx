@@ -25,7 +25,7 @@ export function GlobalClientStories() {
           <article
             key={story.id}
             data-reveal="card"
-            className="flex flex-col rounded-2xl border border-border bg-card p-6"
+            className="flex card-pop flex-col rounded-2xl border border-border bg-card p-6"
           >
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <span aria-hidden>{story.flag}</span>
@@ -43,7 +43,9 @@ export function GlobalClientStories() {
               {story.challenge}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              <span className="font-medium text-foreground">What we did — </span>
+              <span className="font-medium text-foreground">
+                What we did —{" "}
+              </span>
               {story.whatWeDid}
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">

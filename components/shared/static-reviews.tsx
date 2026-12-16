@@ -65,7 +65,7 @@ function ReviewCard({ review }: { review: StaticGoogleReview }) {
   const initial = review.name.trim().charAt(0).toUpperCase() || "?"
 
   return (
-    <article className="flex h-full min-h-[17rem] flex-col rounded-2xl border border-border bg-card p-5 md:p-6">
+    <article className="flex h-full min-h-[17rem] card-pop flex-col rounded-2xl border border-border bg-card p-5 md:p-6">
       <div className="flex items-start gap-3">
         <span
           aria-hidden
@@ -203,7 +203,7 @@ export function StaticReviews({
             href={googleMapsProfileHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-underline inline-flex items-center gap-1.5 text-[13px] font-medium tracking-soft uppercase"
+            className="inline-flex items-center gap-1.5 link-underline text-[13px] font-medium tracking-soft uppercase"
           >
             See all reviews on Google
             <ArrowUpRight className="size-3.5" />
@@ -212,7 +212,7 @@ export function StaticReviews({
             href={googleWriteReviewHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-underline inline-flex items-center gap-1.5 text-[13px] font-medium tracking-soft uppercase"
+            className="inline-flex items-center gap-1.5 link-underline text-[13px] font-medium tracking-soft uppercase"
           >
             Review us on Google
             <ArrowUpRight className="size-3.5" />

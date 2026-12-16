@@ -110,6 +110,10 @@
   --brand-purple: #6d28d9;
   --brand-red: #e23d2f;
   --section-dark: #111111;
+  /* Signature accents — retoned per band by SectionLayout */
+  --highlight: var(--brand-yellow);
+  --block-border: var(--ink);
+  --block-shadow: var(--ink);
   --yellow-tint: color-mix(in oklab, var(--brand-yellow) 12%, transparent);
   --yellow-tint-strong: color-mix(in oklab, var(--brand-yellow) 18%, transparent);
   --background: #fafaf8;
@@ -162,6 +166,9 @@
   --brand-purple: #8b5cf6;
   --brand-red: #f05444;
   --section-dark: #0a0a0a;
+  --highlight: color-mix(in oklab, var(--brand-yellow) 45%, transparent);
+  --block-border: #3a3a3a;
+  --block-shadow: var(--brand-yellow);
   /* Mix into card so tints stay elevated charcoal, not muddy olive+black type */
   --yellow-tint: color-mix(in oklab, var(--brand-yellow) 16%, var(--card));
   --yellow-tint-strong: color-mix(in oklab, var(--brand-yellow) 24%, var(--card));
@@ -363,3 +370,94 @@ html {
     animation: none;
   }
 }
+
+/* ── Signature accents ─────────────────────────────────────────────
+   highlight     marker band under a heading word (paper on yellow bands)
+   num-highlight block band under a stat / number
+   block-frame   ink border + offset shadow (ink on yellow, yellow elsewhere)
+   card-pop      hover lift + ink border + yellow offset shadow
+   icon-tile     yellow tile with ink border for card icons
+   Tones come from --highlight / --block-* set in SectionLayout. */
+
+@utility highlight {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline: -0.14em;
+    bottom: 0.06em;
+    height: 0.38em;
+    transform: skewX(-8deg);
+    background: var(--highlight);
+  }
+}
+
+@utility num-highlight {
+  padding-inline: 0.06em;
+  background-image: linear-gradient(transparent 58%, var(--highlight) 58%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@utility block-frame {
+  --highlight: var(--brand-yellow);
+  border: 2px solid var(--block-border);
+  box-shadow: 8px 8px 0 0 var(--block-shadow);
+}
+
+@utility block-frame-sm {
+  --highlight: var(--brand-yellow);
+  border: 2px solid var(--block-border);
+  box-shadow: 5px 5px 0 0 var(--block-shadow);
+}
+
+@utility card-pop {
+  /* Cards sit on light surfaces even inside yellow bands */
+  --highlight: var(--brand-yellow);
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--block-border);
+    box-shadow: 6px 6px 0 0 var(--brand-yellow);
+    transform: translateY(-4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}
+
+@utility icon-tile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink);
+  border-radius: 0.75rem;
+  background: var(--brand-yellow);
+  color: var(--on-yellow);
+}
+
+.dark .card-pop,
+.dark .block-frame,
+.dark .block-frame-sm {
+  --highlight: color-mix(in oklab, var(--brand-yellow) 45%, transparent);
+}
+
+.dark .card-pop:hover,
+.dark .card-pop:focus-visible {
+  border-color: var(--brand-yellow);
+}
+

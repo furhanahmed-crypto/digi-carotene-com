@@ -4,6 +4,7 @@ import { homeSections } from "@/constants/home/sections"
 import { Reveal } from "@/components/motion/reveal"
 import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 export function AgencyCta() {
   const { cta } = homeSections
@@ -18,7 +19,7 @@ export function AgencyCta() {
           data-reveal="heading"
           className="mt-6 max-w-3xl min-w-0 font-display text-[28px] leading-display-sm font-medium tracking-display break-words min-[360px]:text-[32px] sm:text-4xl md:text-[52px]"
         >
-          {cta.headline}
+          <HighlightTitle text={cta.headline} />
         </h2>
         <p
           data-reveal="text"

@@ -9,6 +9,7 @@ import { SectionMark } from "@/components/shared/section-mark"
 import { cn } from "@/lib/utils"
 import type { ServicePanelTone } from "@/types/home"
 import type { RelatedService } from "@/types/services"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 const tones: ServicePanelTone[] = ["yellow", "green", "blue", "purple", "red"]
 
@@ -39,16 +40,13 @@ export function RelatedServices({ items, basePath }: RelatedServicesProps) {
           data-reveal="heading"
           className="mt-6 max-w-3xl font-display text-[32px] leading-display font-medium tracking-display md:text-[44px]"
         >
-          Keep exploring.
+          <HighlightTitle text="Keep exploring." />
         </h2>
         <p data-reveal="text" className="mt-4 max-w-2xl text-muted-foreground">
           Adjacent capabilities that often ship alongside this one.
         </p>
 
-        <div
-          data-reveal-group
-          className="mt-10 grid gap-4 sm:grid-cols-2"
-        >
+        <div data-reveal-group className="mt-10 grid gap-4 sm:grid-cols-2">
           {items.map((item, index) => (
             <Link
               key={item.slug}

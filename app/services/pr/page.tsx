@@ -166,7 +166,7 @@ export default function PRServicesPage() {
                   <article
                     key={item.title}
                     data-reveal="card"
-                    className="rounded-2xl border border-border bg-card p-6"
+                    className="card-pop rounded-2xl border border-border bg-card p-6"
                   >
                     <p className="text-xs font-medium tracking-label text-muted-foreground uppercase">
                       {String(index + 1).padStart(2, "0")}

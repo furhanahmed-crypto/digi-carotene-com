@@ -140,7 +140,7 @@ export function InfoCardGrid({
         )
 
         const className = cn(
-          "flex h-full flex-col rounded-2xl border border-border bg-card p-6",
+          "flex h-full card-pop flex-col rounded-2xl border border-border bg-card p-6",
           colorful && "border-t-4",
           colorful && accentBorders[index % accentBorders.length],
           item.href && "transition-colors hover:border-carotene/50"

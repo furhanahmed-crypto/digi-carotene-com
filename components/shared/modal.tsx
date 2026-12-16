@@ -1,9 +1,7 @@
 "use client"
 
-import * as React from "react"
 import type { ReactNode } from "react"
 import type { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
-import { useLenis } from "lenis/react"
 
 import {
   Dialog,
@@ -13,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { useModalScrollLock } from "@/hooks/use-modal-scroll-lock"
 import { cn } from "@/lib/utils"
 
 export type ModalProps = {
@@ -58,33 +57,7 @@ export function Modal({
   modal = "trap-focus",
   disablePointerDismissal = false,
 }: ModalProps) {
-  const lenis = useLenis()
-
-  React.useEffect(() => {
-    if (!open) return
-
-    const html = document.documentElement
-    const body = document.body
-    const prevHtmlOverflow = html.style.overflow
-    const prevBodyOverflow = body.style.overflow
-    const prevBodyPaddingRight = body.style.paddingRight
-    const scrollbarGap = window.innerWidth - html.clientWidth
-
-    html.style.overflow = "hidden"
-    body.style.overflow = "hidden"
-    if (scrollbarGap > 0) {
-      body.style.paddingRight = `${scrollbarGap}px`
-    }
-
-    lenis?.stop()
-
-    return () => {
-      html.style.overflow = prevHtmlOverflow
-      body.style.overflow = prevBodyOverflow
-      body.style.paddingRight = prevBodyPaddingRight
-      lenis?.start()
-    }
-  }, [open, lenis])
+  useModalScrollLock(open)
 
   return (
     <Dialog

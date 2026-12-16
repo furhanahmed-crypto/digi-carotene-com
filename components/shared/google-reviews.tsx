@@ -38,7 +38,13 @@ function formatRelativeDate(iso: string | null): string {
   return years <= 1 ? "1 year ago" : `${years} years ago`
 }
 
-function StarRow({ rating, size = "sm" }: { rating: number; size?: "sm" | "lg" }) {
+function StarRow({
+  rating,
+  size = "sm",
+}: {
+  rating: number
+  size?: "sm" | "lg"
+}) {
   const iconClass = size === "lg" ? "size-5" : "size-4"
   const rounded = Math.round(rating)
   return (
@@ -66,7 +72,9 @@ function ReviewsFallback({ className }: { className?: string }) {
     >
       <p>
         Live Google reviews load once{" "}
-        <code className="text-foreground">NEXT_PUBLIC_FEATURABLE_WIDGET_ID</code>{" "}
+        <code className="text-foreground">
+          NEXT_PUBLIC_FEATURABLE_WIDGET_ID
+        </code>{" "}
         is set. Until then, read and leave reviews on Google.
       </p>
       <div className="mt-4 flex flex-wrap gap-4">
@@ -74,7 +82,7 @@ function ReviewsFallback({ className }: { className?: string }) {
           href={googleReviewsHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline inline-flex items-center gap-1.5 text-[13px] font-medium tracking-soft uppercase text-foreground"
+          className="inline-flex items-center gap-1.5 link-underline text-[13px] font-medium tracking-soft text-foreground uppercase"
         >
           See reviews on Google
           <ArrowUpRight className="size-3.5" />
@@ -83,7 +91,7 @@ function ReviewsFallback({ className }: { className?: string }) {
           href={googleWriteReviewHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline inline-flex items-center gap-1.5 text-[13px] font-medium tracking-soft uppercase text-foreground"
+          className="inline-flex items-center gap-1.5 link-underline text-[13px] font-medium tracking-soft text-foreground uppercase"
         >
           Review us on Google
           <ArrowUpRight className="size-3.5" />
@@ -106,7 +114,7 @@ function ThemedReviews({ reviews }: { reviews: ReactGoogleReview[] }) {
 
   return (
     <div className="mt-10 space-y-8">
-      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 block-frame sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
           <p className="font-display text-xl font-medium tracking-tight">
             Digi Carotene
@@ -143,7 +151,7 @@ function ThemedReviews({ reviews }: { reviews: ReactGoogleReview[] }) {
             <article
               key={key}
               data-reveal="card"
-              className="flex h-full flex-col rounded-2xl border border-border bg-card p-6"
+              className="flex h-full card-pop flex-col rounded-2xl border border-border bg-card p-6"
             >
               <div className="flex items-start gap-3">
                 {review.reviewer.profilePhotoUrl ? (
@@ -193,7 +201,7 @@ function ThemedReviews({ reviews }: { reviews: ReactGoogleReview[] }) {
           href={googleMapsProfileHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-underline inline-flex items-center gap-1.5 text-[13px] font-medium tracking-soft uppercase"
+          className="inline-flex items-center gap-1.5 link-underline text-[13px] font-medium tracking-soft uppercase"
         >
           See all reviews on Google
           <ArrowUpRight className="size-3.5" />

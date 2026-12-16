@@ -5,6 +5,7 @@ import { ScenarioQuickAnswer } from "@/components/growth-scenarios/scenario-quic
 import { ScenarioResultsTable } from "@/components/growth-scenarios/scenario-results-table"
 import { ScenarioServices } from "@/components/growth-scenarios/scenario-services"
 import type { GrowthScenario } from "@/types/growth-scenario"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 type ScenarioArticleProps = {
   scenario: GrowthScenario
@@ -22,7 +23,7 @@ export function ScenarioArticle({ scenario }: ScenarioArticleProps) {
       <ScenarioPattern pattern={scenario.businessPattern} />
       <section id="the-challenge" className="scroll-mt-28 pt-10">
         <h2 className="font-display text-[26px] leading-heading font-medium tracking-display md:text-[32px]">
-          The Challenge
+          <HighlightTitle text="The Challenge" />
         </h2>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">
           {scenario.challenge}
@@ -30,7 +31,7 @@ export function ScenarioArticle({ scenario }: ScenarioArticleProps) {
       </section>
       <section id="objectives" className="scroll-mt-28 pt-10">
         <h2 className="font-display text-[26px] leading-heading font-medium tracking-display md:text-[32px]">
-          Objectives
+          <HighlightTitle text="Objectives" />
         </h2>
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-base leading-relaxed text-muted-foreground md:text-[17px]">
           {scenario.objectives.map((item) => (
@@ -40,12 +41,14 @@ export function ScenarioArticle({ scenario }: ScenarioArticleProps) {
       </section>
       <section id="what-we-did" className="scroll-mt-28 pt-10">
         <h2 className="font-display text-[26px] leading-heading font-medium tracking-display md:text-[32px]">
-          What We Did
+          <HighlightTitle text="What We Did" />
         </h2>
         <ol className="mt-4 list-decimal space-y-4 pl-5 text-base leading-relaxed text-muted-foreground md:text-[17px]">
           {scenario.whatWeDid.map((move) => (
             <li key={move.title}>
-              <span className="font-medium text-foreground">{move.title}. </span>
+              <span className="font-medium text-foreground">
+                {move.title}.{" "}
+              </span>
               {move.body}
             </li>
           ))}
@@ -57,7 +60,7 @@ export function ScenarioArticle({ scenario }: ScenarioArticleProps) {
       />
       <section id="what-made-the-difference" className="scroll-mt-28 pt-10">
         <h2 className="font-display text-[26px] leading-heading font-medium tracking-display md:text-[32px]">
-          What Made the Difference
+          <HighlightTitle text="What Made the Difference" />
         </h2>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-[17px]">
           {scenario.whatMadeTheDifference}

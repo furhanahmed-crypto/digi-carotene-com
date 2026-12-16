@@ -49,7 +49,7 @@ export function IndustryFaqSection({
       <Accordion
         multiple={false}
         defaultValue={["faq-0"]}
-        className="mt-2 overflow-hidden rounded-2xl border border-border bg-card"
+        className="mt-2 overflow-hidden rounded-2xl bg-card block-frame"
       >
         {faq.items.map((item, index) => (
           <AccordionItem

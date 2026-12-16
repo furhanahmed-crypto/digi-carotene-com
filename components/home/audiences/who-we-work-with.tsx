@@ -6,6 +6,7 @@ import { homeSections } from "@/constants/home/sections"
 import { Reveal } from "@/components/motion/reveal"
 import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 export function WhoWeWorkWith() {
   const { audiences } = homeSections
@@ -19,7 +20,7 @@ export function WhoWeWorkWith() {
             data-reveal="heading"
             className="max-w-2xl min-w-0 font-display text-[26px] leading-display font-medium tracking-display break-words min-[360px]:text-[30px] sm:text-[32px] md:text-[44px]"
           >
-            {audiences.headline}
+            <HighlightTitle text={audiences.headline} />
           </h2>
           <p
             data-reveal="text"
@@ -39,12 +40,16 @@ export function WhoWeWorkWith() {
             const inner = (
               <>
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-display text-xl font-medium">{item.label}</h3>
+                  <h3 className="font-display text-xl font-medium">
+                    {item.label}
+                  </h3>
                   {item.href ? (
                     <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   ) : null}
                 </div>
-                <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {item.body}
+                </p>
               </>
             )
 

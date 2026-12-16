@@ -18,6 +18,7 @@ import {
 } from "@/constants/ui/faq-accordion"
 
 import { FaqQuestionMark } from "./faq/faq-question-mark"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
 export function FAQ() {
   const { faq } = homeSections
@@ -60,7 +61,7 @@ export function FAQ() {
               data-reveal="heading"
               className="mt-3 max-w-md min-w-0 font-display text-[26px] leading-display font-medium tracking-display break-words min-[360px]:text-[30px] sm:text-[32px] md:text-[44px]"
             >
-              {faq.headline}
+              <HighlightTitle text={faq.headline} />
             </h2>
             <div
               data-reveal="image"
@@ -76,7 +77,7 @@ export function FAQ() {
               data-reveal-group
               multiple={false}
               defaultValue={["faq-0"]}
-              className="overflow-hidden rounded-2xl border border-ink/10 bg-background shadow-[0_18px_50px_rgba(17,17,17,0.08)] dark:border-border dark:bg-card dark:shadow-none"
+              className="overflow-hidden rounded-2xl bg-background block-frame dark:bg-card"
             >
               {faq.items.map((item, index) => (
                 <AccordionItem

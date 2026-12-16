@@ -23,11 +23,11 @@ type SectionLayoutProps = {
 /** Motif ink: warm gold per band (matches Motif text-[#…] recipes). Dark: softer gold on charcoal. */
 const toneSurface: Record<SectionTone, string> = {
   white:
-    "bg-background text-foreground [--decor-ink:#E6C55C] [--decor-opacity:0.7] dark:[--decor-ink:#E8C96A] dark:[--decor-opacity:0.38]",
+    "bg-background text-foreground [--highlight:var(--brand-yellow)] [--block-shadow:var(--brand-yellow)] dark:[--highlight:color-mix(in_oklab,var(--brand-yellow)_45%,transparent)] [--decor-ink:#E6C55C] [--decor-opacity:0.7] dark:[--decor-ink:#E8C96A] dark:[--decor-opacity:0.38]",
   cream:
-    "bg-[#f3efe6] text-foreground [--decor-ink:#D9B040] [--decor-opacity:0.65] dark:bg-secondary dark:[--decor-ink:#E8C96A] dark:[--decor-opacity:0.36]",
+    "bg-[#f3efe6] text-foreground [--highlight:var(--brand-yellow)] [--block-shadow:var(--brand-yellow)] dark:[--highlight:color-mix(in_oklab,var(--brand-yellow)_45%,transparent)] [--decor-ink:#D9B040] [--decor-opacity:0.65] dark:bg-secondary dark:[--decor-ink:#E8C96A] dark:[--decor-opacity:0.36]",
   yellow:
-    "bg-brand-yellow text-ink [--decor-ink:#C99A12] [--decor-opacity:0.7] dark:bg-secondary dark:text-foreground dark:[--decor-ink:#E8C96A] dark:[--decor-opacity:0.34]",
+    "bg-brand-yellow text-ink [--highlight:var(--paper)] [--block-shadow:var(--ink)] dark:[--highlight:color-mix(in_oklab,var(--brand-yellow)_45%,transparent)] dark:[--block-shadow:var(--brand-yellow)] [--decor-ink:#C99A12] [--decor-opacity:0.7] dark:bg-secondary dark:text-foreground dark:[--decor-ink:#E8C96A] dark:[--decor-opacity:0.34]",
 }
 
 function SectionAtmosphere({ tone }: { tone: SectionTone }) {

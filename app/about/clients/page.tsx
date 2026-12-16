@@ -74,7 +74,7 @@ export default function ClientsPage() {
                 <div
                   key={client.id}
                   data-reveal="card"
-                  className="border border-line bg-background"
+                  className="card-pop overflow-hidden rounded-2xl border border-line bg-background"
                 >
                   <div className="flex aspect-square items-center justify-center border-b border-line bg-secondary/30 p-8">
                     <ClientLogo logo={client} size="card" />
@@ -112,7 +112,7 @@ export default function ClientsPage() {
                   <article
                     key={item.title}
                     data-reveal="card"
-                    className="rounded-2xl border border-border bg-card p-6"
+                    className="card-pop rounded-2xl border border-border bg-card p-6"
                   >
                     <h3 className="font-display text-xl font-medium md:text-2xl">
                       {item.title}

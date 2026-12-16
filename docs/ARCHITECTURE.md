@@ -1,76 +1,46 @@
-# ARCHITECTURE — Digi Carotene
+# Architecture
 
-## Stack
-
-| Layer | Choice |
-| --- | --- |
-| Framework | Next.js App Router (see `node_modules/next/dist/docs/`) |
-| UI | React 19 + TypeScript + Tailwind v4 + shadcn/ui |
-| Motion | Lenis + Reveal (+ GSAP sync where needed) |
-| Carousels | Embla |
-| Icons | lucide-react |
-
-No database and no authenticated API surface for the marketing homepage. Contact stays route/form based.
-
-## Runtime composition
-
-```
-app/layout.tsx
-  ThemeProvider → SmoothScrollProvider → Header → {children} → Footer → BackToTop → FloatingContactActions
-
-app/page.tsx
-  Homepage sections composed in order (no heavy logic)
-```
+Next.js App Router (static export to `out/`) · React 19 · TypeScript · Tailwind v4 · shadcn/ui (Base UI) · Lenis + GSAP · Embla · lucide.
 
 ## Data flow
 
 ```
-constants/home/*  → content + nav + mega-menu
-types/*           → shared interfaces
-components/home/* → section UI
-components/shared → chrome + primitives wrappers
-hooks/*           → scroll / theme helpers
-lib/*             → utils, placeholders, thin content shims
+brand.manifest.json        brand, NAP, proof, SEO defaults, theme
+  └ lib/brand.ts           typed access + JSON-LD org/publisher nodes
+      ├ constants/site/contact.ts   siteContact (UI contact data)
+      ├ app/layout.tsx              root metadata, favicons, theme-color
+      ├ lib/seo/page-meta.ts        per-route title/description
+      └ lib/**/json-ld.ts           structured data
+content/{blog,growth-scenarios}/*.json  → The Journal + scenarios
+constants/<area>/*.ts      page copy + nav
+components/<area>/*        UI sections
 ```
 
-## Key folders
+## Layout
 
 ```
-app/                      routes, layout, globals.css
-components/home/          homepage feature folders
-  hero/
-  ratings/
-  services-panels/
-  growth-framework/
-  reels/
-  results/
-  visual-showcase/
-  work/
-  cta/
-components/shared/        Footer, floating CTAs, Reveal, Container, SectionLayout, SectionMark
-components/ui/            shadcn primitives
-constants/home/           navigation, mega-menu, sections
-types/                    shared types
-hooks/
-lib/
-docs/                     this documentation pack
-public/                   static assets
+app/layout.tsx
+  ThemeProvider → SmoothScrollProvider → Growth/Enquiry/Contact providers
+  → Header → page → Footer → BackToTop → FloatingContactActions
 ```
 
-## Theme architecture
+## Folders
 
-- Class strategy: `.light` / `.dark` on `<html>`
-- Tokens live in `app/globals.css`
-- Browser chrome color via `generateViewport()` + ThemeProvider meta updates
-
-## Motion architecture
-
-- Root Lenis in `components/shared/smooth-scroll-provider.tsx`
-- Responsive touch multipliers for mobile/tablet
-- `Reveal` for scroll entrances; respect `prefers-reduced-motion`
+| Path | Role |
+| --- | --- |
+| `app/` | routes, metadata, `globals.css` |
+| `components/home/` | homepage sections |
+| `components/landing/` | paid/local landing pages (`LANDING_PATHS` in `constants/landing/paths.ts`) |
+| `components/shared/` | chrome + primitives (`SectionLayout`, `SectionMark`, `Modal`) |
+| `components/ui/` | shadcn primitives |
+| `constants/` | copy, nav, landing content |
+| `lib/` | brand, SEO, forms, motion, JSON-LD |
+| `hooks/` | client hooks |
+| `public/assets/` | media (`clients`, `work`, `reels`, `hero`, `blog`) |
 
 ## Integrations
 
-- WhatsApp deep link (external)
-- Contact route `/contact`
-- Optional future: form backend / analytics — env-only secrets, never hardcoded
+- Forms → Google Apps Script (`NEXT_PUBLIC_GOOGLE_SCRIPT_URL`), see `docs/forms/SETUP.md`.
+- Reviews → Featurable (`NEXT_PUBLIC_FEATURABLE_WIDGET_ID`) or static reviews.
+- Analytics → `gtag` events (`generate_lead`, `call_click`, `whatsapp_click`).
+- Security headers/CSP → `public/.htaccess`.

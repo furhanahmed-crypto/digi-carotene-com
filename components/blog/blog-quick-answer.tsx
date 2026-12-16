@@ -5,7 +5,7 @@ type BlogQuickAnswerProps = {
 export function BlogQuickAnswer({ text }: BlogQuickAnswerProps) {
   return (
     <aside
-      className="mt-8 rounded-2xl border border-ink/10 bg-brand-yellow/30 p-5 md:p-6 dark:bg-brand-yellow/15"
+      className="mt-8 rounded-2xl bg-brand-yellow/30 p-5 block-frame-sm md:p-6 dark:bg-brand-yellow/15"
       aria-label="Quick answer"
     >
       <p className="text-xs font-medium tracking-widest text-ink/70 uppercase dark:text-muted-foreground">

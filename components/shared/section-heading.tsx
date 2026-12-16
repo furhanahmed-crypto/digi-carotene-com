@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react"
 
+import { HighlightTitle } from "@/components/shared/highlight-title"
 import { cn } from "@/lib/utils"
 
 type SectionHeadingProps = {
@@ -50,7 +51,7 @@ export function SectionHeading({
           titleProps?.className
         )}
       >
-        {title}
+        <HighlightTitle text={title} />
       </h2>
       {body ? (
         <p

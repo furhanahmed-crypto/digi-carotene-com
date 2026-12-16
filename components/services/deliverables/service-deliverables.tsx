@@ -5,14 +5,9 @@ import { SectionLayout } from "@/components/shared/section-layout"
 import { SectionMark } from "@/components/shared/section-mark"
 import { cn } from "@/lib/utils"
 import type { ServicePanelTone } from "@/types/home"
+import { HighlightTitle } from "@/components/shared/highlight-title"
 
-const tones: ServicePanelTone[] = [
-  "yellow",
-  "green",
-  "blue",
-  "purple",
-  "red",
-]
+const tones: ServicePanelTone[] = ["yellow", "green", "blue", "purple", "red"]
 
 const toneClass: Record<ServicePanelTone, string> = {
   yellow: "bg-brand-yellow text-ink",
@@ -38,10 +33,7 @@ export function ServiceDeliverables({ items }: ServiceDeliverablesProps) {
   return (
     <SectionLayout tone="white" decor={pageWhiteDecor}>
       <Reveal>
-        <SectionMark
-          data-reveal="eyebrow"
-          adornment={<BarChartMotif />}
-        >
+        <SectionMark data-reveal="eyebrow" adornment={<BarChartMotif />}>
           Deliverables
         </SectionMark>
         <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -49,7 +41,7 @@ export function ServiceDeliverables({ items }: ServiceDeliverablesProps) {
             data-reveal="heading"
             className="max-w-2xl font-display text-[32px] leading-display font-medium tracking-display md:text-[44px]"
           >
-            What we put in motion.
+            <HighlightTitle text="What we put in motion." />
           </h2>
           <p
             data-reveal="text"

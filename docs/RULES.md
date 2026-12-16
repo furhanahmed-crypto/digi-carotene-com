@@ -1,47 +1,47 @@
-# RULES — Digi Carotene
+# Rules
 
-Mandatory conventions for humans and agents.
+Mandatory. Brand data lives in [`brand.manifest.json`](../brand.manifest.json).
 
-## Product rules
+## Source of truth
 
-1. The site must read as a digital marketing agency.
-2. Do not invent clients, logos, metrics, awards, testimonials, or review scores.
-3. Placeholder proof must be explicit (`[[… — to confirm]]`) and listed in `PLACEHOLDERS.md`.
-4. Prefer omitting a fake quote over inventing one.
+1. Brand name, URL, NAP, hours, socials, proof counts (`7+`, `300+`), SEO defaults, logo, favicon and theme colors come **only** from `brand.manifest.json`.
+2. Read it in code through `lib/brand.ts` (`brand`, `SITE_URL`, `absoluteUrl`, `buildOrganizationJsonLd`, `buildPublisherJsonLd`). Contact UI reads `siteContact` (`constants/site/contact.ts`), which derives from the manifest.
+3. Never hardcode a phone, email, address, domain or brand name in a component, constant or JSON-LD builder. New brand fact → add it to the manifest first.
+4. Page copy comes from `docs/content/` (v2 PDF canonical). Page titles/descriptions live in `lib/seo/page-meta.ts` or the page's landing constants.
 
-## Design rules
+## Honesty
 
-1. Light-mode **section backgrounds**: white/near-white, yellow, and cream (`#f3efe6`) only.
-2. Homepage sections use **`SectionLayout`** (`tone` + shared atmosphere + padding). Do not invent per-section background washes.
-3. Every content section uses **`SectionMark`** (paper tone on yellow bands).
-4. **Yellow** for CTAs, section marks, underlines, floating contact (`text-ink` on yellow fills).
-5. Dark mode: professional charcoal system; no random full-bleed rainbow sections.
-6. Multi-color service **cards** OK on white bands; do not paint every section a different full-bleed color.
-7. Floating contact: round icon default; expand horizontally on hover with transition.
-8. Preserve Lenis and purposeful Reveal motion; respect reduced motion.
-9. Keep layout/structure of Clients marquee, Visual showcase, Case studies, FAQ — theme via `SectionLayout`.
+1. Never invent clients, logos, metrics, awards, testimonials, ratings or review scores.
+2. Unconfirmed proof is omitted or marked `[[… — to confirm]]` and listed in [`PLACEHOLDERS.md`](PLACEHOLDERS.md).
 
-## Code rules
+## Design
 
-1. Prefer Server Components; `"use client"` only when required.
-2. Keep `app/page.tsx` thin — compose sections only.
-3. Modular folders: `components/home/<section>/`, `constants/`, `types/`, `hooks/`, `lib/`.
-4. Named exports; file name matches primary export.
-5. Use `cn()` for class merging; lucide for icons; shadcn in `components/ui/`.
-6. Read `node_modules/next/dist/docs/` before using Next APIs.
-7. Least code, more output. Readable over clever.
+1. Light-mode section backgrounds: white, cream (`#f3efe6`), yellow only — via `SectionLayout`.
+2. `SectionMark` on every content section (paper tone on yellow bands).
+3. Yellow is for CTAs, marks, underlines. `text-ink` only on solid yellow.
+4. Multi-color only on service cards. No blue/black/purple/green full-bleed bands.
+5. Keep Lenis + `Reveal` motion; respect `prefers-reduced-motion`.
 
-## Forbidden
+## Code
 
-1. Fabricating social proof
-2. Committing secrets (`.env`, keys, tokens)
-3. Adding admin/auth/SaaS dashboard patterns without request
-4. Removing Lenis without explicit approval
-5. Light-mode blue/black/purple/green full section backgrounds; rainbow hero chips
+1. Server Components by default; `"use client"` only when needed. Route files stay thin.
+2. Feature folders (`components/<area>/<section>/`), named exports, file name = export.
+3. `cn()` for classes, lucide icons, shadcn in `components/ui/`. Modals use `components/shared/modal.tsx` or `useModalScrollLock`.
+4. Read `node_modules/next/dist/docs/` before using Next APIs — this Next version has breaking changes.
+5. Static export (`out/`): no `cookies()` / server `searchParams`.
 
-## Naming
+## Security
 
-- Components: PascalCase
-- Hooks: `useXxx`
-- Constants: grouped camelCase or SCREAMING_SNAKE for primitives
-- Types: PascalCase; props end with `Props`
+1. Never commit `.env`, keys or tokens. Public env only via `NEXT_PUBLIC_*` (no secret keys there).
+2. `target="_blank"` links use `rel="noopener noreferrer"`.
+3. New third-party script/iframe/endpoint → update the CSP in `public/.htaccess`.
+4. Validate form input client-side; forms post to Apps Script (`docs/forms/SETUP.md`).
+
+## Commands
+
+```bash
+bun run dev
+bun run typecheck
+bun run lint
+bun run build
+```

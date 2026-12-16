@@ -112,7 +112,7 @@ export default function TeamPage() {
                 <div
                   key={member.name}
                   data-reveal="card"
-                  className="border border-line bg-background"
+                  className="card-pop overflow-hidden rounded-2xl border border-line bg-background"
                 >
                   <MediaFrame
                     label={`${member.name} photo`}

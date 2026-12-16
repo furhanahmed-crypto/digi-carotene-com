@@ -1,62 +1,18 @@
+import { absoluteUrl, buildOrganizationJsonLd, ORG_ID } from "@/lib/brand"
 import { websiteDevHydFaqs } from "@/constants/landing/website-development-hyderabad"
-import { siteContact } from "@/constants/site/contact"
 
 /** PDF §7 JSON-LD — ProfessionalService + Service catalogue + BreadcrumbList + FAQPage. No prices. */
 export function buildWebsiteDevHydJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "ProfessionalService",
-        "@id": "https://digicarotene.com/#organization",
-        name: "Digi Carotene",
-        url: "https://digicarotene.com/",
-        logo: "https://digicarotene.com/logo/dc-logo-light.png",
-        telephone: "+91-99598-20874",
-        email: siteContact.email,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress:
-            "Dwaraka Pride, Plot No. 4/1, Survey No. 64, Huda Techno Enclave, HITEC City, Madhapur",
-          addressLocality: "Hyderabad",
-          addressRegion: "Telangana",
-          postalCode: "500081",
-          addressCountry: "IN",
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 17.4449101,
-          longitude: 78.382879,
-        },
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-            ],
-            opens: "10:00",
-            closes: "19:00",
-          },
-        ],
-        areaServed: [
-          { "@type": "City", name: "Hyderabad" },
-          { "@type": "City", name: "Secunderabad" },
-          { "@type": "City", name: "Bangalore" },
-        ],
-        sameAs: siteContact.socials.map((s) => s.href),
-      },
+      buildOrganizationJsonLd(),
       {
         "@type": "Service",
-        "@id":
-          "https://digicarotene.com/website-development-company-hyderabad/#service",
+        "@id": absoluteUrl("/website-development-company-hyderabad/#service"),
         serviceType: "Website design and development",
         name: "Website Development in Hyderabad",
-        provider: { "@id": "https://digicarotene.com/#organization" },
+        provider: { "@id": ORG_ID },
         areaServed: { "@type": "City", name: "Hyderabad" },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -108,19 +64,19 @@ export function buildWebsiteDevHydJsonLd() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://digicarotene.com/",
+            item: absoluteUrl("/"),
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Services",
-            item: "https://digicarotene.com/services/",
+            item: absoluteUrl("/services/"),
           },
           {
             "@type": "ListItem",
             position: 3,
             name: "Website Development Company in Hyderabad",
-            item: "https://digicarotene.com/website-development-company-hyderabad/",
+            item: absoluteUrl("/website-development-company-hyderabad/"),
           },
         ],
       },

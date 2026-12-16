@@ -23,10 +23,8 @@ export function ScenarioCtaBox({ cta }: ScenarioCtaBoxProps) {
   const auditPrimary = opensGrowthAudit(cta)
 
   return (
-    <aside className="mt-12 rounded-2xl border border-ink/10 bg-brand-yellow p-6 text-ink md:p-8">
-      <p className="text-xs font-medium tracking-widest uppercase">
-        Next step
-      </p>
+    <aside className="mt-12 rounded-2xl bg-brand-yellow p-6 text-ink block-frame [--block-shadow:var(--ink)] md:p-8">
+      <p className="text-xs font-medium tracking-widest uppercase">Next step</p>
       <p className="mt-3 max-w-2xl text-base leading-relaxed md:text-[17px]">
         {cta.body}
       </p>

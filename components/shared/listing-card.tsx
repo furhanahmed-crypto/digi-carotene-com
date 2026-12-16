@@ -14,7 +14,7 @@ export function ListingCard({ href, index, title, body }: ListingCardProps) {
   return (
     <Link
       href={href}
-      className="group flex h-full flex-col border border-line bg-background transition-colors hover:border-carotene/40"
+      className="group flex h-full card-pop flex-col overflow-hidden rounded-2xl border border-line bg-background"
     >
       <MediaFrame
         src={getPlaceholderImage(index)}
