@@ -59,9 +59,11 @@ export function Header() {
       >
         <div className="flex items-center justify-between gap-3">
           <Link
-            href="/"
+            href={isLanding ? pathname : "/"}
             className="inline-flex shrink-0 items-center px-2 py-2 sm:px-3 sm:py-2.5"
-            aria-label="Digi Carotene home"
+            aria-label={
+              isLanding ? "Digi Carotene landing page" : "Digi Carotene home"
+            }
           >
             <SiteLogo priority heightClassName="h-11 sm:h-12" />
           </Link>

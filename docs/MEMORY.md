@@ -24,3 +24,4 @@ Lasting decisions and lessons. Add one line when something bites.
 - Hero mosaic needs 9 distinct images. Keep cycling hero accents short.
 - Dec 2026 Google Ads `skillboxultra.live` flag: repo + live clean; CSP hardened in `.htaccess`. Check Hostinger leftovers, not just git.
 - Voice line `+91 99598 20874` vs WhatsApp `+91 93986 82206` are different numbers — both in the manifest.
+- Sheets reads a leading `+`, `=`, `-` or `@` as a formula (`+91 …` phones showed `#ERROR!`). `google-apps-script.js` saves those as text via `cell_`. Script edits go live only after pasting into Apps Script and deploying a new version.

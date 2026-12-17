@@ -45,6 +45,7 @@ import {
 } from "@/lib/growth-audit"
 import { submitLead, submitLeadErrorMessage } from "@/lib/forms/submit-lead"
 import { FormSendError } from "@/components/shared/form-send-error"
+import { useStepScrollReset } from "@/hooks/use-step-scroll-reset"
 import { cn } from "@/lib/utils"
 
 const fieldClassName =
@@ -85,6 +86,8 @@ export function GrowthAuditForm({
   const [submitting, setSubmitting] = React.useState(false)
   const [sendError, setSendError] = React.useState("")
   const formRef = React.useRef<HTMLFormElement>(null)
+  const stepHeaderRef = React.useRef<HTMLDivElement>(null)
+  const fieldsRef = React.useRef<HTMLDivElement>(null)
   const hydrated = React.useRef(false)
 
   React.useEffect(() => {
@@ -107,6 +110,8 @@ export function GrowthAuditForm({
   React.useEffect(() => {
     onStepChange?.(step)
   }, [step, onStepChange])
+
+  useStepScrollReset(step, stepHeaderRef, fieldsRef)
 
   const patch = <K extends keyof GrowthAuditFormState>(
     key: K,
@@ -305,7 +310,11 @@ export function GrowthAuditForm({
         aria-hidden
       />
 
-      <div className="mb-4 shrink-0">
+      <div
+        ref={stepHeaderRef}
+        tabIndex={-1}
+        className="mb-4 shrink-0 outline-hidden"
+      >
         <div className="mb-2 flex items-center justify-between gap-3 text-sm">
           <p className="font-medium text-foreground">Step {step} of 3</p>
           <p className="text-muted-foreground">
@@ -327,7 +336,10 @@ export function GrowthAuditForm({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain pb-4 [-webkit-overflow-scrolling:touch]">
+      <div
+        ref={fieldsRef}
+        className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain pb-4 [-webkit-overflow-scrolling:touch]"
+      >
         {step === 1 ? (
           <>
             <div>
@@ -748,8 +760,10 @@ export function GrowthAuditForm({
               Back
             </Button>
           ) : null}
+          {/* Keys stop React reusing Next as the submit button, which would submit step 3 on the same click. */}
           {step < 3 ? (
             <Button
+              key="next"
               type="button"
               size="lg"
               className="flex-1 bg-brand-yellow text-ink hover:bg-brand-yellow/90"
@@ -760,6 +774,7 @@ export function GrowthAuditForm({
             </Button>
           ) : (
             <Button
+              key="submit"
               type="submit"
               size="lg"
               disabled={submitting}

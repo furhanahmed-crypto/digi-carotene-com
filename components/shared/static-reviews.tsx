@@ -1,17 +1,12 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
 import useEmblaCarousel from "embla-carousel-react"
-import { ArrowUpRight, ChevronLeft, ChevronRight, Star } from "lucide-react"
+import { ChevronLeft, ChevronRight, Star } from "lucide-react"
 
 import { Reveal } from "@/components/motion/reveal"
 import { SectionHeading } from "@/components/shared/section-heading"
 import { SectionMark } from "@/components/shared/section-mark"
-import {
-  googleMapsProfileHref,
-  googleWriteReviewHref,
-} from "@/constants/site/testimonials"
 import {
   hyderabadStaticReviews,
   type StaticGoogleReview,
@@ -192,30 +187,6 @@ export function StaticReviews({
               ))}
             </div>
           </div>
-        </div>
-
-        <div
-          data-reveal="cta"
-          className="mt-8 flex flex-wrap items-center gap-4"
-        >
-          <Link
-            href={googleMapsProfileHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 link-underline text-[13px] font-medium tracking-soft uppercase"
-          >
-            See all reviews on Google
-            <ArrowUpRight className="size-3.5" />
-          </Link>
-          <Link
-            href={googleWriteReviewHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 link-underline text-[13px] font-medium tracking-soft uppercase"
-          >
-            Review us on Google
-            <ArrowUpRight className="size-3.5" />
-          </Link>
         </div>
       </Reveal>
     </div>

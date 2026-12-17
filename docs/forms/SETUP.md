@@ -24,7 +24,7 @@ The site shows thank-you when the CRM or the Sheet saved the lead. If the Sheet 
 2. **Extensions → Apps Script** (must open from the Sheet).
 3. Replace all code with `docs/forms/google-apps-script.js` → Save.
 4. Run **`testWrite`** from the dropdown → authorize if asked.  
-   Check the **Leads** tab — you should see a row “Editor Test”.  
+   Check the **Leads** tab — you should see a row “Editor Test” with phone `+91 90000 00000` (not `#ERROR!`).  
    If that fails, stop and fix authorization first.
 5. Run **`setupHeaders`** once (creates the Leads tab; old tabs are not touched).
 6. **Deploy → Manage deployments → Edit (pencil) → New version → Deploy**  

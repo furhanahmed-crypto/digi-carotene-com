@@ -44,6 +44,17 @@ function tab_() {
   return sheet
 }
 
+/**
+ * Cell value for one column. A leading apostrophe makes Sheets store plain text (it is not shown).
+ * Without it "+91 98765 43210" becomes a broken formula (#ERROR!), and a visitor could submit a real one.
+ */
+function cell_(column, value) {
+  if (value == null || value === "") return ""
+  var text = String(value)
+  var mustBeText = column === "phone" || /^[=+\-@]/.test(text)
+  return mustBeText ? "'" + text : text
+}
+
 function doPost(e) {
   try {
     var raw = e && e.postData && e.postData.contents
@@ -55,8 +66,7 @@ function doPost(e) {
 
     var row = []
     for (var i = 0; i < COLUMNS.length; i++) {
-      var value = data[COLUMNS[i]]
-      row.push(value == null ? "" : String(value))
+      row.push(cell_(COLUMNS[i], data[COLUMNS[i]]))
     }
     tab_().appendRow(row)
 
@@ -89,5 +99,6 @@ function testWrite() {
     "",
     "Editor Test",
     "test@example.com",
+    cell_("phone", "+91 90000 00000"),
   ])
 }
