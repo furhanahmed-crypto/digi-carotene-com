@@ -70,7 +70,8 @@ async function submitToCrm(
 
 /**
  * Sends the lead to the CRM and, as a backup, to the Google Sheet, in parallel.
- * Succeeds when either copy is saved, so a CRM outage never loses a lead.
+ * Answers as soon as the CRM saves; the slower Sheet copy finishes in the background.
+ * If the CRM fails, waits for the Sheet, so a CRM outage never loses a lead.
  */
 export async function submitLead(lead: WebsiteLead): Promise<SubmitLeadResult> {
   const config = await loadPublicConfig()
@@ -78,11 +79,11 @@ export async function submitLead(lead: WebsiteLead): Promise<SubmitLeadResult> {
   if (lead.honeypot?.trim()) return { ok: true }
 
   const pageUrl = currentPageUrl()
-  const [crm, sheetSaved] = await Promise.all([
-    submitToCrm(lead, pageUrl, config),
-    submitLeadToSheet(lead, pageUrl, config),
-  ])
-  if (!crm.ok && sheetSaved) {
+  const sheetCopy = submitLeadToSheet(lead, pageUrl, config)
+  const crm = await submitToCrm(lead, pageUrl, config)
+  if (crm.ok) return crm
+
+  if (await sheetCopy) {
     console.error("[forms] CRM save failed; lead kept in the sheet backup", crm)
     return { ok: true }
   }

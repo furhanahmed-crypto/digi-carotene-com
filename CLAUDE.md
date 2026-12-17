@@ -1,25 +1,23 @@
 # digicarotene.com
 
-Marketing site for Digi Carotene, a Hyderabad performance & growth marketing agency.
+Marketing site for Digi Carotene, a Hyderabad performance and growth marketing agency.
 
-**This is NOT the Next.js you know.** APIs and conventions differ from training data — read the relevant guide in `node_modules/next/dist/docs/` before writing Next code.
+**Stack:** Next.js App Router (static export), React, strict TypeScript, Bun, Tailwind CSS v4, shadcn/ui on Base UI, GSAP and Lenis.
 
-## Source of truth
+**Commands:** `bun run dev` · `bun run build` · `bun run lint` · `bun run typecheck` · no tests yet
 
-These files override any other doc, comment or memory. Brand facts come only from the manifest.
-
-@brand.manifest.json
 @docs/RULES.md
-@docs/DESIGN.md
-@docs/ARCHITECTURE.md
-@docs/MEMORY.md
-@docs/PLACEHOLDERS.md
 
-Reference (read when needed): `docs/content/CONTENT-USAGE.md` (copy sources), `docs/DEPLOY.md` (deploy + form backend), `docs/forms/SETUP.md` (Sheets backup).
+## Read when the task needs it
 
-## Before finishing
+- Brand, contact or SEO values: `brand_manifest.ts`
+- UI work: `docs/DESIGN.md`
+- Forms, data flow, folders: `docs/ARCHITECTURE.md`
+- New pages or features: `docs/SCOPE.md`
+- Page copy: `docs/content/CONTENT-USAGE.md`
+- Releasing: `docs/DEPLOY.md`; Google Sheet backup: `docs/forms/SETUP.md`
+- Why something is the way it is: `docs/DECISIONS.md`
 
-1. `bun run typecheck` and `bun run lint` pass.
-2. No hardcoded brand data — use `lib/brand.ts` / `siteContact`.
-3. Section tones alternate; `SectionMark` on each section.
-4. New lasting lesson → one line in `docs/MEMORY.md`. New unconfirmed fact → `docs/PLACEHOLDERS.md`.
+## After each change
+
+Update `docs/TASKS.md` and any doc the change affects. Record new decisions and lessons in `docs/DECISIONS.md`.

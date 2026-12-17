@@ -1,58 +1,47 @@
 # Design
 
-Confident, clean agency UI. Colors and fonts: `brand.manifest.json` → `theme`; tokens in `app/globals.css`.
+Confident, clean agency UI. Colour values and fonts live in `brand_manifest.ts` → `theme`. `app/globals.css` mirrors them as tokens.
 
-## Section shell
+## Sections
 
-Every content band is `SectionLayout` (`components/shared/section-layout.tsx`).
+- Every content band is a `SectionLayout` (`components/shared/section-layout.tsx`) with a `SectionMark`.
+- `tone`: `white`, `cream` or `yellow`, nothing else. Neighbours never share a tone. Hero and closing CTA bands are yellow.
+- `size`: `default`, `compact`, `hero`. `decor`: line art from `components/shared/page-decors.tsx`.
 
-| Prop | Values |
-| --- | --- |
-| `tone` | `white` · `cream` · `yellow` |
-| `size` | `default` · `compact` · `hero` |
-| `decor` | line-art from `components/shared/page-decors.tsx` |
-
-Alternate tones so neighbours never match. Hero and closing CTA bands are yellow.
-
-## Tokens
+## Colour
 
 | Token | Use |
 | --- | --- |
-| `--brand-yellow` | CTAs, marks, yellow bands |
-| `--ink` / `--on-yellow` | always `#111`, text on solid yellow only |
-| `--yellow-tint*` | soft washes, pair with `text-foreground` |
-| cream `#f3efe6` | soft bands |
+| `--brand-yellow` | CTAs, marks, underlines, yellow bands |
+| `--ink` / `--on-yellow` | Text on solid yellow only |
+| `--yellow-tint*` | Soft washes, with `text-foreground` |
 
-Light mode only — no toggle. Dark tokens remain in CSS but are unused.
+- Use paper marks on yellow bands.
+- Multi-colour appears only on service cards. No full-bleed blue, black, purple or green bands.
 
-## Signature accents (`app/globals.css`)
+## Signature styles
 
-Use these everywhere instead of one-off styles. Colors retone per band via `SectionLayout` (`--highlight`, `--block-shadow`).
+Use these from `globals.css` instead of one-off styles. They retone to match their band.
 
 | Utility | Use |
 | --- | --- |
-| `HighlightTitle` | All H1/H2s. Skewed marker under the last word, or `*word*` to choose. Yellow on white/cream, paper on yellow. |
-| `highlight` | Same marker on an inline span. |
-| `num-highlight` | Band under stats / metrics (`66%`, `300+`, `01`). |
-| `block-frame` / `block-frame-sm` | Ink border + offset shadow for featured panels: forms, FAQ boxes, CTA/address cards, highlighted plans. |
-| `card-pop` | Hover lift + ink border + yellow offset shadow for every card grid. |
-| `icon-tile` | Yellow, ink-bordered icon square in cards. |
-
-Step badges: `rounded-full border-2 border-ink bg-brand-yellow`.
+| `HighlightTitle` | Every H1 and H2. Marks the last word, or the `*word*` you choose |
+| `highlight` | The same marker on inline text |
+| `num-highlight` | Stats and metrics |
+| `block-frame`, `block-frame-sm` | Featured panels: forms, FAQ boxes, CTA cards |
+| `card-pop` | Every card grid, with `rounded-2xl border border-line` |
+| `icon-tile` | Icon square in cards |
 
 ## Components
 
-- Page header: yellow band + breadcrumbs + paper `SectionMark` + single H1. No photo banners.
-- Cards: `card-pop rounded-2xl border border-line bg-background|card`.
-- Floating contact: round icon, expands on hover. Landing pages hide it and use `LandingMobileCallBar`.
-- FAQ: shared Accordion + FAQPage schema.
+- Page header: yellow band, breadcrumbs, one H1. No photo banners.
+- Modals: `components/shared/modal.tsx` or `useModalScrollLock`.
+- FAQ: shared Accordion with FAQPage schema.
+- Floating contact: round icons that expand on hover. Landing pages use `LandingMobileCallBar` instead.
+- Icons: lucide. Class names: `cn()`.
 
-## Motion
+## Type and motion
 
-- Lenis root scroll; GSAP plugins only in `lib/gsap.ts`.
-- Entrances via `Reveal` + `data-reveal` / `data-reveal-group`.
-- Purposeful only; honour reduced motion.
-
-## Typography
-
-Display: Fraunces (`font-display`). Body: Inter. One H1 per page.
+- `font-display` for headings, body font for the rest.
+- Lenis handles page scroll. Import GSAP plugins only from `lib/gsap.ts`.
+- Entrances use `Reveal` with `data-reveal` or `data-reveal-group`. Keep motion purposeful and honour reduced motion.

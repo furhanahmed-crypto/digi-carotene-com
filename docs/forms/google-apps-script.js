@@ -9,7 +9,7 @@
  *   Who has access: Anyone
  *
  * TOKEN must match `forms_token` in public_html/php/config.php.
- * Every website form sends one row here and one lead to the CRM (see docs/DEPLOY.md).
+ * Every website form sends one row here and one lead to the CRM (see docs/ARCHITECTURE.md).
  */
 
 var SHEET_ID = "1rakD_eH7zhVXTZj-EqhYDMZEDFRCeHvzLdSyhzh73wc"

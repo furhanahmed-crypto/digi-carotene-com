@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { brand } from "@/lib/brand"
 
-/** Meta titles/descriptions — copy from Digi_Carotene_Website_Content_v2.pdf; brand defaults from brand.manifest.json. */
+/** Meta titles/descriptions — copy from Digi_Carotene_Website_Content_v2.pdf; brand defaults from brand_manifest.ts. */
 export const pageMetaBySlug = {
   "/": {
     title: brand.seo.defaultTitle,

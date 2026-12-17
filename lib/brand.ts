@@ -1,9 +1,9 @@
-import manifest from "@/brand.manifest.json"
+import { BRAND } from "@/brand_manifest"
 
 /**
- * Typed access to `brand.manifest.json` — the single source of truth for
- * brand name, NAP, proof numbers, SEO defaults and theme. Import from here;
- * never hardcode these values in components or constants.
+ * Typed access to `brand_manifest.ts`, the single source of truth for brand
+ * name, NAP, proof numbers, SEO defaults and theme. Import from here; never
+ * hardcode these values in components or constants.
  */
 export const BRAND_SOCIAL_LABELS = [
   "Instagram",
@@ -13,29 +13,10 @@ export const BRAND_SOCIAL_LABELS = [
 export type BrandSocialLabel = (typeof BRAND_SOCIAL_LABELS)[number]
 export type BrandSocial = { label: BrandSocialLabel; href: string }
 
-function isBrandSocial(
-  social: (typeof manifest.socials)[number]
-): social is BrandSocial {
-  return (BRAND_SOCIAL_LABELS as readonly string[]).includes(social.label)
-}
+/** Typecheck fails here if the manifest names a social we have no icon for. */
+const socials: readonly BrandSocial[] = BRAND.socials
 
-/** Fail the build early if the manifest names a social we have no icon for. */
-function parseSocials(
-  socials: typeof manifest.socials
-): readonly BrandSocial[] {
-  const invalid = socials.filter((social) => !isBrandSocial(social))
-  if (invalid.length > 0) {
-    throw new Error(
-      `brand.manifest.json: unsupported social label(s): ${invalid.map((s) => s.label).join(", ")}`
-    )
-  }
-  return socials.filter(isBrandSocial)
-}
-
-export const brand = {
-  ...manifest,
-  socials: parseSocials(manifest.socials),
-} as const
+export const brand = { ...BRAND, socials } as const
 
 export const SITE_URL = brand.url.replace(/\/$/, "")
 export const ORG_ID = `${SITE_URL}/#organization`

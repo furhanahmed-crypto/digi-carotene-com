@@ -293,7 +293,7 @@ export const mainNav: NavItem[] = [
 export const contactHref = "/contact"
 export const growthAuditHref = "/growth-audit"
 
-/** WhatsApp deep link — number from brand.manifest.json. */
+/** WhatsApp deep link — number from brand_manifest.ts. */
 export const whatsappHref = siteContact.whatsappHref
 
 export { siteContact }

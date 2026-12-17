@@ -1,47 +1,24 @@
 # Rules
 
-Mandatory. Brand data lives in [`brand.manifest.json`](../brand.manifest.json).
+Standards for every agent and developer. Loaded in every session, so it stays short.
 
-## Source of truth
+## How we write code
 
-1. Brand name, URL, NAP, hours, socials, proof counts (`7+`, `300+`), SEO defaults, logo, favicon and theme colors come **only** from `brand.manifest.json`.
-2. Read it in code through `lib/brand.ts` (`brand`, `SITE_URL`, `absoluteUrl`, `buildOrganizationJsonLd`, `buildPublisherJsonLd`). Contact UI reads `siteContact` (`constants/site/contact.ts`), which derives from the manifest.
-3. Never hardcode a phone, email, address, domain or brand name in a component, constant or JSON-LD builder. New brand fact → add it to the manifest first.
-4. Page copy comes from `docs/content/` (v2 PDF canonical). Page titles/descriptions live in `lib/seo/page-meta.ts` or the page's landing constants.
+- **Simple first.** Use the simplest clear solution that is correct and production-ready, readable by a beginner. Add an abstraction, helper, hook, layer or dependency only when something needs it. Repetition is fine when it reads better.
+- **Small, focused files.** New source files stay under 120 lines, split by responsibility, not to hit the number. Older files already over 120 may shrink but not grow. CSS, data and `components/ui/` are exempt.
+- **Predictable structure.** Keep feature code near its feature (`components/<area>/<section>/`). Use named exports and keep route files thin. Folder roles: `docs/ARCHITECTURE.md`.
+- **One source of truth.** Brand values come from `brand_manifest.ts` through `lib/brand.ts`, routes and copy from `constants/`, styling from `globals.css` tokens, environment values from env vars. Server-only values never reach the client.
+- **Considered UI.** Mobile-first, accessible, shadcn/ui components, respects reduced motion. Light theme only (`docs/DECISIONS.md`). Handle loading, empty, error and disabled states.
+- **Strict types.** No `any`. Type props, returns and API responses.
+- **Secure by default.** Any sensitive action is authorized on the server by user id and role, never by email or UI alone. Auth sessions live in the provider's cookies, not `localStorage`. This site has no logins today. Validate form input on the client; the server validates again.
+- **Stay in scope.** Build only what `docs/SCOPE.md` covers. Check the impact before anything destructive.
+- **Done means verified.** Typecheck, lint, build and any tests pass, you have seen the real result, and the docs and `docs/TASKS.md` match the code.
 
-## Honesty
+## Specific to this site
 
-1. Never invent clients, logos, metrics, awards, testimonials, ratings or review scores.
-2. Unconfirmed proof is omitted or marked `[[… — to confirm]]` and listed in [`PLACEHOLDERS.md`](PLACEHOLDERS.md).
-
-## Design
-
-1. Light-mode section backgrounds: white, cream (`#f3efe6`), yellow only — via `SectionLayout`.
-2. `SectionMark` on every content section (paper tone on yellow bands).
-3. Yellow is for CTAs, marks, underlines. `text-ink` only on solid yellow.
-4. Multi-color only on service cards. No blue/black/purple/green full-bleed bands.
-5. Keep Lenis + `Reveal` motion; respect `prefers-reduced-motion`.
-
-## Code
-
-1. Server Components by default; `"use client"` only when needed. Route files stay thin.
-2. Feature folders (`components/<area>/<section>/`), named exports, file name = export.
-3. `cn()` for classes, lucide icons, shadcn in `components/ui/`. Modals use `components/shared/modal.tsx` or `useModalScrollLock`.
-4. Read `node_modules/next/dist/docs/` before using Next APIs — this Next version has breaking changes.
-5. Static export (`out/`): no `cookies()` / server `searchParams`.
-
-## Security
-
-1. Never commit `.env`, keys or tokens. Public env only via `NEXT_PUBLIC_*` (no secret keys there).
-2. `target="_blank"` links use `rel="noopener noreferrer"`.
-3. New third-party script/iframe/endpoint → update the CSP in `public/.htaccess`.
-4. Validate form input client-side; forms send leads to the CRM and the Sheet backup via `submitLead` (`docs/DEPLOY.md`); the server re-validates.
-
-## Commands
-
-```bash
-bun run dev
-bun run typecheck
-bun run lint
-bun run build
-```
+- **Honest content.** Never invent clients, logos, metrics, awards, reviews or ratings. Leave unconfirmed facts out, or mark them `[[… — to confirm]]` and list them in `docs/TASKS.md`.
+- **Next.js here is newer than your training data.** Read the matching guide in `node_modules/next/dist/docs/` before using a Next API.
+- **Static export.** No `cookies()`, server `searchParams`, API routes or server actions.
+- **Server Components by default.** Add `"use client"` only when a component needs it.
+- **Third parties.** A new script, iframe or endpoint also needs a CSP entry in `public/.htaccess`. `target="_blank"` links use `rel="noopener noreferrer"`.
+- **Secrets.** Never commit `.env` files, keys or `config.php`. `NEXT_PUBLIC_*` values are public.

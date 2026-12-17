@@ -1,5 +1,5 @@
 /**
- * Public NAP + socials — derived from `brand.manifest.json` (edit there, not here).
+ * Public NAP + socials — derived from `brand_manifest.ts` (edit there, not here).
  */
 import {
   brand,

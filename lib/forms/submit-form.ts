@@ -44,6 +44,8 @@ export async function submitLeadToSheet(
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: buildBody(lead, pageUrl, config.sheetsToken),
       redirect: "follow",
+      // The thank-you page can open before the Sheet answers; keep the request alive.
+      keepalive: true,
     })
     const answer: unknown = await response.json()
     const ok =

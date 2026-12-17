@@ -9,4 +9,4 @@
 | `Digi-Carotene-Developer-Change-Requests.pdf` | CR-xx change requests |
 | `Media-Assets-Checklist.*` | media still needed |
 
-Brand facts (NAP, proof counts, SEO defaults) are **not** taken from these files at runtime — they live in `brand.manifest.json`.
+Brand facts (NAP, proof counts, SEO defaults) are **not** taken from these files at runtime — they live in `brand_manifest.ts`.
