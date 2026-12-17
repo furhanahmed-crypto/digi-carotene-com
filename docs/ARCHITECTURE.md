@@ -40,7 +40,7 @@ app/layout.tsx
 
 ## Integrations
 
-- Forms → Google Apps Script (`NEXT_PUBLIC_GOOGLE_SCRIPT_URL`), see `docs/forms/SETUP.md`.
+- Forms → CRM `leads` in Supabase via RPC `submit_website_lead` (`lib/forms/submit-lead.ts`), plus a Google Sheet backup via Apps Script (`docs/forms/SETUP.md`). Public Supabase URL + publishable key load at runtime from `/php/public-config.php` (`config.php` on the server). See `docs/DEPLOY.md`.
 - Reviews → Featurable (`NEXT_PUBLIC_FEATURABLE_WIDGET_ID`) or static reviews.
 - Analytics → `gtag` events (`generate_lead`, `call_click`, `whatsapp_click`).
 - Security headers/CSP → `public/.htaccess`.

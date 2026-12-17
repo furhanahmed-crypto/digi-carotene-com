@@ -11,7 +11,8 @@ import {
   enquiryServiceOptions,
   type EnquirySource,
 } from "@/lib/enquiry"
-import { submitFormToSheet } from "@/lib/forms/submit-form"
+import { submitLead, submitLeadErrorMessage } from "@/lib/forms/submit-lead"
+import { FormSendError } from "@/components/shared/form-send-error"
 import { cn } from "@/lib/utils"
 
 const fieldClassName =
@@ -34,27 +35,37 @@ export function EnquiryForm({
 }: EnquiryFormProps) {
   const router = useRouter()
   const [submitting, setSubmitting] = React.useState(false)
+  const [sendError, setSendError] = React.useState("")
   const [formState, setFormState] = React.useState({
     name: "",
     email: "",
     phone: "",
     service: defaultService,
     message: "",
+    company_fax: "",
   })
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
     if (submitting) return
     setSubmitting(true)
-    await submitFormToSheet({
-      form: "enquiry",
+    setSendError("")
+    const result = await submitLead({
+      form: "website_enquiry_popup",
       name: formState.name,
       email: formState.email,
       phone: formState.phone,
-      service: formState.service,
-      message: formState.message,
-      source,
+      details: {
+        service: formState.service,
+        message: formState.message,
+      },
+      honeypot: formState.company_fax,
     })
+    if (!result.ok) {
+      setSubmitting(false)
+      setSendError(submitLeadErrorMessage(result))
+      return
+    }
     onSubmitted?.()
     router.push(
       buildThankYouHref({
@@ -74,9 +85,7 @@ export function EnquiryForm({
         className={fieldClassName}
         placeholder="Name"
         value={formState.name}
-        onChange={(e) =>
-          setFormState((s) => ({ ...s, name: e.target.value }))
-        }
+        onChange={(e) => setFormState((s) => ({ ...s, name: e.target.value }))}
       />
       <input
         required
@@ -86,9 +95,7 @@ export function EnquiryForm({
         className={fieldClassName}
         placeholder="Email"
         value={formState.email}
-        onChange={(e) =>
-          setFormState((s) => ({ ...s, email: e.target.value }))
-        }
+        onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
       />
       <input
         required
@@ -98,18 +105,14 @@ export function EnquiryForm({
         className={fieldClassName}
         placeholder="Phone number"
         value={formState.phone}
-        onChange={(e) =>
-          setFormState((s) => ({ ...s, phone: e.target.value }))
-        }
+        onChange={(e) => setFormState((s) => ({ ...s, phone: e.target.value }))}
       />
       <FormSelect
         required
         name="service"
         placeholder="Service you need"
         value={formState.service}
-        onValueChange={(service) =>
-          setFormState((s) => ({ ...s, service }))
-        }
+        onValueChange={(service) => setFormState((s) => ({ ...s, service }))}
         options={enquiryServiceOptions}
       />
       <textarea
@@ -122,6 +125,19 @@ export function EnquiryForm({
           setFormState((s) => ({ ...s, message: e.target.value }))
         }
       />
+      <input
+        type="text"
+        name="company_fax"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
+        className="hidden"
+        value={formState.company_fax}
+        onChange={(e) =>
+          setFormState((s) => ({ ...s, company_fax: e.target.value }))
+        }
+      />
+      <FormSendError message={sendError} />
       <Button
         type="submit"
         size="lg"

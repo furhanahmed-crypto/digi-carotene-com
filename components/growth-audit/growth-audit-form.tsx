@@ -43,7 +43,8 @@ import {
   trackAuditEvent,
   validateStep,
 } from "@/lib/growth-audit"
-import { submitFormToSheet } from "@/lib/forms/submit-form"
+import { submitLead, submitLeadErrorMessage } from "@/lib/forms/submit-lead"
+import { FormSendError } from "@/components/shared/form-send-error"
 import { cn } from "@/lib/utils"
 
 const fieldClassName =
@@ -82,6 +83,7 @@ export function GrowthAuditForm({
   )
   const [errors, setErrors] = React.useState<FieldErrors>({})
   const [submitting, setSubmitting] = React.useState(false)
+  const [sendError, setSendError] = React.useState("")
   const formRef = React.useRef<HTMLFormElement>(null)
   const hydrated = React.useRef(false)
 
@@ -212,22 +214,53 @@ export function GrowthAuditForm({
     const normalized = normalizeFormForSubmit(form)
     const utms = loadUtms()
 
-    await submitFormToSheet({
-      form: "growth_audit",
-      ...normalized,
-      phone: phoneToE164(normalized.country_code, normalized.phone) || normalized.phone,
-      cta_location: ctaLocation,
-      page_url: window.location.href,
-      referrer: document.referrer,
-      device: window.matchMedia("(max-width: 767px)").matches
-        ? "mobile"
-        : "desktop",
-      utm_source: utms?.utm_source,
-      utm_medium: utms?.utm_medium,
-      utm_campaign: utms?.utm_campaign,
-      utm_term: utms?.utm_term,
-      utm_content: utms?.utm_content,
+    setSendError("")
+    const result = await submitLead({
+      form:
+        ctaLocation === "growth_audit_page"
+          ? "website_growth_audit_page"
+          : "website_growth_audit_popup",
+      name: normalized.full_name,
+      email: normalized.email,
+      phone:
+        phoneToE164(normalized.country_code, normalized.phone) ||
+        normalized.phone,
+      company: normalized.business_name,
+      website: normalized.website_url,
+      city: [normalized.city, normalized.country].filter(Boolean).join(", "),
+      campaign: utms?.utm_campaign,
+      details: {
+        whatsapp_ok: normalized.whatsapp_ok ? "yes" : "no",
+        industry: normalized.industry,
+        industry_other: normalized.industry_other,
+        instagram: normalized.instagram,
+        linkedin_url: normalized.linkedin_url,
+        youtube_url: normalized.youtube_url,
+        gbp_url: normalized.gbp_url,
+        ads_running: normalized.ads_running,
+        goal: normalized.goal,
+        challenge: normalized.challenge,
+        budget: normalized.budget,
+        cta_location: ctaLocation,
+        referrer: document.referrer,
+        device: window.matchMedia("(max-width: 767px)").matches
+          ? "mobile"
+          : "desktop",
+        utm_source: utms?.utm_source,
+        utm_medium: utms?.utm_medium,
+        utm_campaign: utms?.utm_campaign,
+        utm_term: utms?.utm_term,
+        utm_content: utms?.utm_content,
+        gclid: utms?.gclid,
+        fbclid: utms?.fbclid,
+      },
+      honeypot: form.company_fax,
     })
+    if (!result.ok) {
+      setSubmitting(false)
+      setSendError(submitLeadErrorMessage(result))
+      return
+    }
 
     trackAuditEvent("generate_lead", {
       cta_location: ctaLocation,
@@ -610,7 +643,11 @@ export function GrowthAuditForm({
                   )
                 }}
               />
-              <span data-field="ads_running" tabIndex={-1} className="sr-only" />
+              <span
+                data-field="ads_running"
+                tabIndex={-1}
+                className="sr-only"
+              />
             </div>
 
             <div>
@@ -696,49 +733,52 @@ export function GrowthAuditForm({
         ) : null}
       </div>
 
-      <div className="mt-auto flex shrink-0 gap-3 border-t border-border bg-background pt-4">
-        {step > 1 ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="lg"
-            className="flex-1"
-            onClick={goBack}
-          >
-            <ArrowLeft className="size-4" />
-            Back
-          </Button>
-        ) : null}
-        {step < 3 ? (
-          <Button
-            type="button"
-            size="lg"
-            className="flex-1 bg-brand-yellow text-ink hover:bg-brand-yellow/90"
-            onClick={goNext}
-          >
-            Next
-            <ArrowRight className="size-4" />
-          </Button>
-        ) : (
-          <Button
-            type="submit"
-            size="lg"
-            disabled={submitting}
-            className="flex-1 bg-brand-yellow text-ink hover:bg-brand-yellow/90"
-          >
-            {submitting ? (
-              <>
-                <Loader2 className="size-4 animate-spin" />
-                Sending…
-              </>
-            ) : (
-              <>
-                Get My Free Audit
-                <ArrowRight className="size-4" />
-              </>
-            )}
-          </Button>
-        )}
+      <div className="mt-auto shrink-0 space-y-3 border-t border-border bg-background pt-4">
+        <FormSendError message={sendError} />
+        <div className="flex gap-3">
+          {step > 1 ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              className="flex-1"
+              onClick={goBack}
+            >
+              <ArrowLeft className="size-4" />
+              Back
+            </Button>
+          ) : null}
+          {step < 3 ? (
+            <Button
+              type="button"
+              size="lg"
+              className="flex-1 bg-brand-yellow text-ink hover:bg-brand-yellow/90"
+              onClick={goNext}
+            >
+              Next
+              <ArrowRight className="size-4" />
+            </Button>
+          ) : (
+            <Button
+              type="submit"
+              size="lg"
+              disabled={submitting}
+              className="flex-1 bg-brand-yellow text-ink hover:bg-brand-yellow/90"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  Sending…
+                </>
+              ) : (
+                <>
+                  Get My Free Audit
+                  <ArrowRight className="size-4" />
+                </>
+              )}
+            </Button>
+          )}
+        </div>
       </div>
     </form>
   )

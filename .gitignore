@@ -35,3 +35,6 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Server-only PHP config (keys). Template: scripts/php/config.example.php
+config.php

@@ -35,7 +35,7 @@ Mandatory. Brand data lives in [`brand.manifest.json`](../brand.manifest.json).
 1. Never commit `.env`, keys or tokens. Public env only via `NEXT_PUBLIC_*` (no secret keys there).
 2. `target="_blank"` links use `rel="noopener noreferrer"`.
 3. New third-party script/iframe/endpoint → update the CSP in `public/.htaccess`.
-4. Validate form input client-side; forms post to Apps Script (`docs/forms/SETUP.md`).
+4. Validate form input client-side; forms send leads to the CRM and the Sheet backup via `submitLead` (`docs/DEPLOY.md`); the server re-validates.
 
 ## Commands
 

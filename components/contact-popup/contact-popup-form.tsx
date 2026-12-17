@@ -25,7 +25,8 @@ import {
   validateContactPopup,
   type ContactPopupFormState,
 } from "@/lib/contact-popup"
-import { submitFormToSheet } from "@/lib/forms/submit-form"
+import { submitLead, submitLeadErrorMessage } from "@/lib/forms/submit-lead"
+import { FormSendError } from "@/components/shared/form-send-error"
 import { cn } from "@/lib/utils"
 
 const fieldClassName =
@@ -66,6 +67,7 @@ export function ContactPopupForm({
   }))
   const [errors, setErrors] = React.useState<ContactFieldErrors>({})
   const [submitting, setSubmitting] = React.useState(false)
+  const [sendError, setSendError] = React.useState("")
   const [done, setDone] = React.useState(false)
   const formRef = React.useRef<HTMLFormElement>(null)
 
@@ -100,25 +102,31 @@ export function ContactPopupForm({
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) {
       const first = Object.keys(nextErrors)[0]
-      formRef.current
-        ?.querySelector<HTMLElement>(`[name="${first}"]`)
-        ?.focus()
+      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
       return
     }
 
     setSubmitting(true)
-    await submitFormToSheet({
-      form: "contact",
+    setSendError("")
+    const result = await submitLead({
+      form: "website_contact_popup",
       name: form.full_name,
       email: form.email,
       phone: `${form.country_code} ${form.phone}`.trim(),
-      business: form.business_name,
-      message: form.message,
-      enquiry_type: form.enquiry_type,
-      industry: form.industry,
-      cta_location: ctaLocation,
-      source: "contact_popup",
+      company: form.business_name,
+      details: {
+        message: form.message,
+        enquiry_type: form.enquiry_type,
+        industry: form.industry,
+        cta_location: ctaLocation,
+      },
+      honeypot: form.company_fax,
     })
+    if (!result.ok) {
+      setSubmitting(false)
+      setSendError(submitLeadErrorMessage(result))
+      return
+    }
 
     trackContactEvent("generate_lead", {
       form_type: "contact",
@@ -319,7 +327,10 @@ export function ContactPopupForm({
             id="contact_message"
             name="message"
             rows={4}
-            className={cn(fieldClassName, "h-auto min-h-[6.5rem] resize-y py-2.5")}
+            className={cn(
+              fieldClassName,
+              "h-auto min-h-[6.5rem] resize-y py-2.5"
+            )}
             placeholder="Tell us a little about your business and goals"
             value={form.message}
             maxLength={1000}
@@ -356,7 +367,8 @@ export function ContactPopupForm({
         <FieldError message={errors.consent} />
       </div>
 
-      <div className="mt-auto flex shrink-0 border-t border-border bg-background pt-4">
+      <div className="mt-auto flex shrink-0 flex-col gap-3 border-t border-border bg-background pt-4">
+        <FormSendError message={sendError} />
         <Button
           type="submit"
           size="lg"

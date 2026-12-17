@@ -15,7 +15,7 @@ These files override any other doc, comment or memory. Brand facts come only fro
 @docs/MEMORY.md
 @docs/PLACEHOLDERS.md
 
-Reference (read when needed): `docs/content/CONTENT-USAGE.md` (copy sources), `docs/forms/SETUP.md` (form backend).
+Reference (read when needed): `docs/content/CONTENT-USAGE.md` (copy sources), `docs/DEPLOY.md` (deploy + form backend), `docs/forms/SETUP.md` (Sheets backup).
 
 ## Before finishing
 

@@ -1,63 +1,59 @@
-export type FormKind = "growth_audit" | "enquiry" | "contact"
+import type { PublicConfig } from "@/lib/forms/public-config"
+import { compactDetails, type WebsiteLead } from "@/lib/forms/lead-types"
 
-type SubmitPayload = {
-  form: FormKind
-  [key: string]: string | number | boolean | string[] | undefined
-}
+/** Body for the Apps Script `doPost` (docs/forms/google-apps-script.js): one row on the "Leads" tab. */
+function buildBody(lead: WebsiteLead, pageUrl: string, token: string): string {
+  const details = Object.entries(compactDetails(lead.details))
+    .map(([key, value]) => `${key}: ${value}`)
+    .join("\n")
 
-function flatten(value: SubmitPayload[string]): string {
-  if (value === undefined) return ""
-  if (Array.isArray(value)) return value.join(", ")
-  return String(value)
-}
-
-function buildBody(payload: SubmitPayload): string {
-  const body: Record<string, string> = {
-    form: payload.form,
-    token: process.env.NEXT_PUBLIC_FORMS_TOK ?? "",
+  return JSON.stringify({
+    form: "lead",
+    token,
     submitted_at: new Date().toLocaleString("en-IN", {
       timeZone: "Asia/Kolkata",
     }),
-  }
-
-  for (const key of Object.keys(payload)) {
-    if (key === "form") continue
-    body[key] = flatten(payload[key])
-  }
-
-  return JSON.stringify(body)
+    source: lead.form,
+    page_url: pageUrl,
+    name: lead.name.trim(),
+    email: lead.email?.trim() ?? "",
+    phone: lead.phone?.trim() ?? "",
+    company: lead.company?.trim() ?? "",
+    website: lead.website?.trim() ?? "",
+    city: lead.city?.trim() ?? "",
+    campaign: lead.campaign?.trim() ?? "",
+    details,
+  })
 }
 
 /**
- * POST form data to the Google Apps Script web app.
- * Returns false only when the script URL is missing from the build.
+ * Backup copy of a lead in the Google Sheet (Apps Script web app, docs/forms/SETUP.md).
+ * True only when the script answers `{ ok: true }`.
  */
-export async function submitFormToSheet(
-  payload: SubmitPayload
+export async function submitLeadToSheet(
+  lead: WebsiteLead,
+  pageUrl: string,
+  config: PublicConfig
 ): Promise<boolean> {
-  const url = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL
-  if (!url) {
-    console.error(
-      "[forms] NEXT_PUBLIC_GOOGLE_SCRIPT_URL is missing — rebuild after setting env"
-    )
-    return false
-  }
-
-  const body = buildBody(payload)
+  if (!config.sheetsUrl) return false
 
   try {
-    // text/plain avoids CORS preflight. Apps Script runs doPost on this request.
-    await fetch(url, {
+    // text/plain avoids a CORS preflight. Apps Script runs doPost, then redirects to its JSON answer.
+    const response = await fetch(config.sheetsUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body,
+      body: buildBody(lead, pageUrl, config.sheetsToken),
       redirect: "follow",
-      keepalive: true,
     })
-    return true
-  } catch {
-    // Redirect to script.googleusercontent.com can throw in some browsers
-    // after doPost already succeeded — still treat as sent.
-    return true
+    const answer: unknown = await response.json()
+    const ok =
+      typeof answer === "object" &&
+      answer !== null &&
+      (answer as { ok?: unknown }).ok === true
+    if (!ok) console.error("[forms] sheet backup refused", answer)
+    return ok
+  } catch (error) {
+    console.error("[forms] sheet backup failed", error)
+    return false
   }
 }

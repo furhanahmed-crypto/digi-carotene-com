@@ -19,7 +19,8 @@ import {
   whatsappHref,
 } from "@/constants/home/navigation"
 import { buildThankYouHref, enquiryServiceOptions } from "@/lib/enquiry"
-import { submitFormToSheet } from "@/lib/forms/submit-form"
+import { submitLead, submitLeadErrorMessage } from "@/lib/forms/submit-lead"
+import { FormSendError } from "@/components/shared/form-send-error"
 import { HighlightTitle } from "@/components/shared/highlight-title"
 
 const budgetOptions = [
@@ -33,31 +34,45 @@ const budgetOptions = [
 export default function ContactPage() {
   const router = useRouter()
   const [submitting, setSubmitting] = React.useState(false)
+  const [sendError, setSendError] = React.useState("")
   const [formState, setFormState] = React.useState({
     name: "",
     business: "",
+    email: "",
+    phone: "",
     website: "",
     country: "",
     service: "",
     budget: "",
     message: "",
+    company_fax: "",
   })
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
     if (submitting) return
     setSubmitting(true)
-    await submitFormToSheet({
-      form: "contact",
+    setSendError("")
+    const result = await submitLead({
+      form: "website_contact_page",
       name: formState.name,
-      business: formState.business,
+      email: formState.email,
+      phone: formState.phone,
+      company: formState.business,
       website: formState.website,
-      country: formState.country,
-      service: formState.service,
-      budget: formState.budget,
-      message: formState.message,
-      source: "contact_page",
+      city: formState.country,
+      details: {
+        service: formState.service,
+        budget: formState.budget,
+        message: formState.message,
+      },
+      honeypot: formState.company_fax,
     })
+    if (!result.ok) {
+      setSubmitting(false)
+      setSendError(submitLeadErrorMessage(result))
+      return
+    }
     router.push(
       buildThankYouHref({
         name: formState.name,
@@ -110,8 +125,8 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <SectionMark>Free proposal</SectionMark>
                 <p className="text-sm text-muted-foreground">
-                  Six fields — wherever you are in the world. We reply within
-                  one working day.
+                  A few quick fields — wherever you are in the world. We reply
+                  within one working day.
                 </p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <input
@@ -136,6 +151,49 @@ export default function ContactPage() {
                     }
                   />
                 </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <input
+                    required
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    maxLength={254}
+                    className={fieldClassName}
+                    placeholder="Email"
+                    value={formState.email}
+                    onChange={(e) =>
+                      setFormState((s) => ({ ...s, email: e.target.value }))
+                    }
+                  />
+                  <input
+                    required
+                    type="tel"
+                    name="phone"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    pattern="\+?[0-9 ]{7,20}"
+                    title="Phone number with country code, e.g. +91 98765 43210"
+                    maxLength={20}
+                    className={fieldClassName}
+                    placeholder="Phone (with country code)"
+                    value={formState.phone}
+                    onChange={(e) =>
+                      setFormState((s) => ({ ...s, phone: e.target.value }))
+                    }
+                  />
+                </div>
+                <input
+                  type="text"
+                  name="company_fax"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden
+                  className="hidden"
+                  value={formState.company_fax}
+                  onChange={(e) =>
+                    setFormState((s) => ({ ...s, company_fax: e.target.value }))
+                  }
+                />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <input
                     type="url"
@@ -195,6 +253,7 @@ export default function ContactPage() {
                     setFormState((s) => ({ ...s, message: e.target.value }))
                   }
                 />
+                <FormSendError message={sendError} />
                 <Button
                   type="submit"
                   size="lg"

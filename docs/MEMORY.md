@@ -11,6 +11,7 @@ Lasting decisions and lessons. Add one line when something bites.
 - Landing pages: `/website-development-company-hyderabad`, `/website-development-hyderabad` (ads, 5s quote popup gated by `sessionStorage`), `/digital-marketing-agency-in-hyderabad`.
 - Dec 2026 sitewide style pass: `HighlightTitle` on all headings, `num-highlight` stats, `card-pop` grids, `block-frame` featured panels (see DESIGN.md).
 - Home SEO: exactly one H1; FAQ answers rendered in HTML + FAQPage schema.
+- Dec 2026: forms write to the CRM (`submit_website_lead` RPC, sm-app migration 129) and the Google Sheet backup in parallel. Keys and the Apps Script URL load at runtime from `php/public-config.php`; see DEPLOY.md. Old builds had no Sheets URL baked in, so live forms were not reaching the Sheet.
 
 ## Lessons
 

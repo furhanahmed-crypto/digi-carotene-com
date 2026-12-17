@@ -7,13 +7,16 @@ import { ArrowRight, Loader2, Phone, UserRound } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { FormSelect } from "@/components/ui/form-select"
 import {
-  WEB_QUOTE_HYD_PATH,
   WEB_QUOTE_SERVICE_NAME,
   webQuoteNeeds,
   webQuoteWhatsappHref,
 } from "@/constants/landing/web-quote-hyderabad"
 import { buildThankYouHref } from "@/lib/enquiry"
-import { submitFormToSheet } from "@/lib/forms/submit-form"
+import {
+  submitLead,
+  submitLeadErrorMessage,
+  type WebsiteLeadForm,
+} from "@/lib/forms/submit-lead"
 import {
   emptyWebQuoteForm,
   markWebQuotePopupSeen,
@@ -25,6 +28,7 @@ import {
   type WebQuoteFormState,
 } from "@/lib/landing/web-quote"
 import { cn } from "@/lib/utils"
+import { FormSendError } from "@/components/shared/form-send-error"
 
 const labelClassName = "mb-2 block text-sm font-semibold text-foreground"
 const fieldShellClassName =
@@ -42,8 +46,13 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 type WebQuoteFormProps = {
-  /** GA4 / sheet `cta_location` — e.g. `hero_form`, `popup_auto`. */
+  /** GA4 / CRM note `cta_location` — e.g. `hero_form`, `popup_auto`. */
   ctaLocation: string
+  /** CRM sub-source: the hero form or the popup. */
+  leadForm?: Extract<
+    WebsiteLeadForm,
+    "website_quote_form" | "website_quote_popup"
+  >
   defaultNeed?: string
   submitLabel?: string
   className?: string
@@ -53,6 +62,7 @@ type WebQuoteFormProps = {
 
 export function WebQuoteForm({
   ctaLocation,
+  leadForm = "website_quote_popup",
   defaultNeed = "",
   submitLabel = "Get my free quote",
   className,
@@ -66,7 +76,7 @@ export function WebQuoteForm({
   )
   const [errors, setErrors] = React.useState<WebQuoteFieldErrors>({})
   const [submitting, setSubmitting] = React.useState(false)
-  const [sendFailed, setSendFailed] = React.useState(false)
+  const [sendError, setSendError] = React.useState("")
 
   const patch = <K extends keyof WebQuoteFormState>(
     key: K,
@@ -96,22 +106,25 @@ export function WebQuoteForm({
     }
 
     setSubmitting(true)
-    setSendFailed(false)
-    const sent = await submitFormToSheet({
-      form: "enquiry",
+    setSendError("")
+    const campaignParams = readCampaignParams()
+    const result = await submitLead({
+      form: leadForm,
       name: form.name.trim(),
       phone: `+91 ${normaliseIndianMobile(form.phone)}`,
-      service: WEB_QUOTE_SERVICE_NAME,
-      need: form.need,
-      cta_location: ctaLocation,
-      page: WEB_QUOTE_HYD_PATH,
-      source: "web_quote_hyderabad",
-      ...readCampaignParams(),
+      campaign: campaignParams.utm_campaign,
+      details: {
+        service: WEB_QUOTE_SERVICE_NAME,
+        need: form.need,
+        cta_location: ctaLocation,
+        ...campaignParams,
+      },
+      honeypot: form.company_fax,
     })
 
-    if (!sent) {
+    if (!result.ok) {
       setSubmitting(false)
-      setSendFailed(true)
+      setSendError(submitLeadErrorMessage(result))
       return
     }
 
@@ -235,20 +248,7 @@ export function WebQuoteForm({
         className="absolute -left-[9999px] size-px opacity-0"
       />
 
-      {sendFailed ? (
-        <p className="text-sm text-red-600" role="alert">
-          We couldn&apos;t send that just now.{" "}
-          <a
-            href={webQuoteWhatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold underline"
-          >
-            Message us on WhatsApp
-          </a>{" "}
-          instead.
-        </p>
-      ) : null}
+      <FormSendError message={sendError} whatsappHref={webQuoteWhatsappHref} />
 
       <Button
         type="submit"
