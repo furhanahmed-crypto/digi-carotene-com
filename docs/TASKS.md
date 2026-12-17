@@ -4,9 +4,6 @@ Update this after each change.
 
 ## Pending
 
-**Release**
-- [ ] Upload the build with the faster thank-you fix, then submit one live form ([DEPLOY.md](DEPLOY.md))
-
 **Code**
 - [ ] Fix 3 `react-hooks/set-state-in-effect` lint errors: `contact-popup-form.tsx`, `growth-audit-form.tsx`, `Header.tsx`
 - [ ] Split files over 120 lines as they are worked on, longest first: `growth-audit-form.tsx`
@@ -34,6 +31,7 @@ Do not invent these. Confirm, then update `brand_manifest.ts` or the content.
 
 ## Done (Dec 2026)
 
+- [x] Faster thank-you is live: it shows while the Sheet copy is still saving
 - [x] All 7 forms save to the CRM and the Sheet, tested live
 - [x] Growth audit: no early errors, each step opens at the top
 - [x] Sheet phone numbers no longer show `#ERROR!`
