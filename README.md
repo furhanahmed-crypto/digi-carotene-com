@@ -5,7 +5,7 @@ Marketing site for **Digi Carotene**. Next.js App Router (static export) · Type
 ```bash
 bun install
 bun run dev        # local
-bun run build      # static export → out/
+bun run build      # static export → out/ (+ .htaccess + php/)
 bun run typecheck
 bun run lint
 ```

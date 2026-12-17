@@ -1,28 +1,87 @@
 # Deploy
 
-digicarotene.com is a static export served by Apache on Hostinger. No Node server, no GitHub Action: upload by hand (FTP or the hPanel file manager).
+**Hosting:** digicarotene.com runs on **Digi Carotene’s Hostinger** account (Apache / hPanel). There is no Node server and no GitHub Action — you build locally, then upload the static site by hand.
 
-## Build
+**Domain / path:** Hostinger → digicarotene.com → File Manager → `public_html/`
+
+## Full deploy (every release)
+
+### 1. Build on your machine
+
+From the repo root:
 
 ```bash
 bun run typecheck && bun run lint && bun run build
 ```
 
-`bun run build` writes `out/`. `out/` holds no keys.
+Or just:
 
-## What to upload
+```bash
+bun run build
+```
 
-Upload **everything inside `out/`** to `public_html/`, including the dotfiles:
+What `bun run build` does:
 
-- `index.html`, every route folder, `_next/`, `assets/`, `favicon/`, `logo/`, …
-- `.htaccess` (security headers, CSP, redirects)
-- `php/public-config.php` and `php/.htaccess` (folder lock: only `public-config.php` is reachable)
+1. `next build` writes the static site into `out/`
+2. `scripts/copy-hostinger-assets.mjs` then copies Hostinger files into that same `out/`:
+   - `public/.htaccess` → `out/.htaccess`
+   - `public/php/` → `out/php/` (`public-config.php` + `php/.htaccess`)
 
-Do not delete `public_html/php/config.php` when you replace files.
+After a successful build, open `out/` and confirm you see at least:
 
-## config.php (once, by hand)
+- `index.html`
+- `_next/`
+- `.htaccess` (enable “Show hidden files” if needed)
+- `php/public-config.php`
+- `php/.htaccess`
 
-Create `public_html/php/config.php` in the hPanel file manager from [`scripts/php/config.example.php`](../scripts/php/config.example.php). It needs only these keys:
+`out/` must **not** contain `php/config.php`. That file stays on Hostinger only and is never in git or the build.
+
+### 2. Open Hostinger File Manager
+
+1. Log in to **Hostinger hPanel** for the Digi Carotene account.
+2. Open the **digicarotene.com** website.
+3. Open **Files** → **File Manager**.
+4. Go to **`public_html/`** (this is the live site root).
+5. Turn on **Show hidden files** so `.htaccess` is visible when you upload / overwrite.
+
+### 3. Upload everything from `out/`
+
+Upload **the contents of `out/`** into `public_html/` — not the `out` folder name itself.
+
+Meaning: after upload, `public_html/index.html` should exist (not `public_html/out/index.html`).
+
+You can:
+
+- Select all files and folders inside `out/` and upload / drag them into `public_html/`, **or**
+- Zip the **contents** of `out/`, upload the zip into `public_html/`, then extract there and delete the zip.
+
+Overwrite existing site files when asked (`index.html`, route folders, `_next/`, assets, `.htaccess`, `php/public-config.php`, `php/.htaccess`, etc.).
+
+### 4. Protect the live config (important)
+
+When replacing `php/`, **do not delete** the live secrets file:
+
+- Keep: `public_html/php/config.php` (created once by hand — see below)
+- Overwrite / refresh: `public_html/php/public-config.php` and `public_html/php/.htaccess`
+
+If File Manager replaces the whole `php/` folder, re-upload or restore `config.php` immediately, or forms will break.
+
+### 5. Smoke-check after upload
+
+1. Homepage: `https://digicarotene.com/`
+2. A deep page (e.g. a service or landing URL) still loads
+3. Forms config: `https://digicarotene.com/php/public-config.php` returns JSON with all four values filled in
+4. Secrets stay locked: `https://digicarotene.com/php/config.php` returns **403** (or denied)
+5. Submit a test enquiry / contact form and confirm the lead lands in CRM + Sheet backup
+
+## First-time only: create `config.php`
+
+Do this once on Hostinger (or again only if the file was deleted):
+
+1. In File Manager open `public_html/php/`.
+2. Create `config.php` from [`scripts/php/config.example.php`](../scripts/php/config.example.php).
+3. Fill in these keys only:
 
 | Key | Value |
 | --- | --- |
@@ -31,11 +90,27 @@ Create `public_html/php/config.php` in the hPanel file manager from [`scripts/ph
 | `google_script_url` | Google Apps Script web app URL (ends in `/exec`) — Sheets backup |
 | `forms_token` | `TOKEN` from `docs/forms/google-apps-script.js` |
 
-All four reach the browser, so they must be public values. Never put a `service_role` key here. `config.php` is gitignored and is never inside `public/` or `out/`.
+All four reach the browser on purpose (via `public-config.php`), so they must be **public** values. Never put a `service_role` key or any other secret here. `config.php` is gitignored and is never inside `public/` or `out/`.
 
-Check: `https://digicarotene.com/php/public-config.php` returns JSON with all four values filled in, and `https://digicarotene.com/php/config.php` returns 403.
+If the Supabase project ever changes, also update `connect-src` in `public/.htaccess`, rebuild, and redeploy.
 
-If the Supabase project ever changes, also update `connect-src` in `public/.htaccess`.
+## Security of this build setup
+
+**Safe.** The post-build copy only places files that were already meant to be public on Hostinger:
+
+| File in `out/` | Risk |
+| --- | --- |
+| `.htaccess` | Hardens the site (CSP, frame options, redirects). Not a secret. |
+| `php/public-config.php` | Reads server `config.php` and returns only the four public form settings as JSON. |
+| `php/.htaccess` | Blocks direct access to everything in `php/` except `public-config.php`. |
+
+What the build **does not** do:
+
+- It does **not** copy `config.php`
+- It does **not** bake CRM / Sheets keys into the Next JS bundle
+- It does **not** put a `service_role` or other private secret into `out/`
+
+Threat to avoid: uploading a real `config.php` into the repo, into `public/`, or into `out/`. Keep that file only on Hostinger under `public_html/php/`.
 
 ## Forms → CRM
 

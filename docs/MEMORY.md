@@ -5,7 +5,7 @@ Lasting decisions and lessons. Add one line when something bites.
 ## Decisions
 
 - Agency site, not a blog. Honesty over polish: no invented proof.
-- Static export (`output: "export"`, `trailingSlash`, `images.unoptimized`). Deploy `out/` to Hostinger.
+- Static export (`output: "export"`, `trailingSlash`, `images.unoptimized`). Deploy `out/` to Hostinger. `bun run build` post-copies `.htaccess` + `php/` into `out/` (Next skips dotfiles).
 - Brand data centralised in `brand.manifest.json` (Dec 2026).
 - Journal UI name is **The Journal** (routes stay `/blog`). Growth scenarios are labelled **Benchmark scenario**.
 - Landing pages: `/website-development-company-hyderabad`, `/website-development-hyderabad` (ads, 5s quote popup gated by `sessionStorage`), `/digital-marketing-agency-in-hyderabad`.

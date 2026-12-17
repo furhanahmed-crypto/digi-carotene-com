@@ -5,9 +5,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && bun scripts/copy-hostinger-assets.mjs",
     "start": "next start",
-    "export": "next build",
+    "export": "next build && bun scripts/copy-hostinger-assets.mjs",
+    "copy:hostinger": "bun scripts/copy-hostinger-assets.mjs",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit"
