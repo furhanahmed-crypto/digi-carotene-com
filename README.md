@@ -18,11 +18,10 @@ You need [Bun](https://bun.sh).
 
 ```bash
 bun install
-cp .env.example .env.local
 bun run dev
 ```
 
-Open http://localhost:3000. The site runs without any env values; only forms and live reviews need them.
+Open http://localhost:3000. The site runs without any env values. To use forms or live reviews locally, create `.env.local` with the variables below.
 
 ## Environment variables
 
